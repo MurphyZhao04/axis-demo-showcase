@@ -152,10 +152,10 @@ figcaption {
   <div class="nav-right">
     <div class="filters" role="tablist">
       <button type="button" class="active" data-filter="all"><span class="t-en">All (24)</span><span class="t-zh" hidden>全部 (24)</span></button>
-      <button type="button" data-filter="ca"><span class="t-en">Create Anything (6)</span><span class="t-zh" hidden>多物理造物 (6)</span></button>
+      <button type="button" data-filter="ca"><span class="t-en">Create Anything (6)</span><span class="t-zh" hidden>物理仿真 (6)</span></button>
       <button type="button" data-filter="r2s"><span class="t-en">Real-to-Sim (2)</span><span class="t-zh" hidden>虚实对齐 (2)</span></button>
       <button type="button" data-filter="real"><span class="t-en">Real (5)</span><span class="t-zh" hidden>真机实拍 (5)</span></button>
-      <button type="button" data-filter="sim"><span class="t-en">Skills &amp; Tasks (10)</span><span class="t-zh" hidden>技能与产线 (10)</span></button>
+      <button type="button" data-filter="sim"><span class="t-en">Skills &amp; Tasks (10)</span><span class="t-zh" hidden>仿真任务 (10)</span></button>
       <button type="button" data-filter="chart"><span class="t-en">Charts (1)</span><span class="t-zh" hidden>图表 (1)</span></button>
     </div>
     <div class="ctrl-group">
@@ -167,33 +167,33 @@ figcaption {
 
 <section class="intro">
   <h1>
-    <span class="t-en">Turning general intelligence into verifiable physical capabilities.</span>
-    <span class="t-zh" hidden>把通用智能转化为可验证的物理世界能力。</span>
+    <span class="t-en">How robots learn in simulation and perform on hardware</span>
+    <span class="t-zh" hidden>机器人在仿真里学会的动作，到真机上能做成吗？</span>
   </h1>
   <p>
-    <span class="t-en">Create Anything builds physics-grounded multiphysics worlds from the operator layer up; Real-to-Sim aligns simulation with hardware; Agent-to-Skill consolidates exploration into reliable real-world execution.</span>
-    <span class="t-zh" hidden>Create Anything 从底层物理算子出发构建复杂多物理世界，Real-to-Sim 将仿真与真机物理对齐，Agent-to-Skill 把算力探索沉淀为稳定可部署的真机技能。</span>
+    <span class="t-en">In our first bolt handover test, the robot succeeded 95% of the time in simulation and never on hardware. After calibration and retraining, it completed 23 of 26 real attempts. Compare the simulated motions with the hardware footage below.</span>
+    <span class="t-zh" hidden>第一次测试双臂交接螺栓，仿真成功率有 95%，真机却一次也没成功。我们根据真机的失败校准仿真，调整硬件参数，再重新训练。之后的 26 次真机测试，机器人完成了 23 次。</span>
   </p>
 </section>
 
 <main>
 
 <section class="group">
-  <h2><span class="t-en">Create Anything · Multiphysics</span><span class="t-zh" hidden>Create Anything · 多物理造物引擎</span></h2>
+  <h2><span class="t-en">Create Anything · Multiphysics</span><span class="t-zh" hidden>Create Anything · 材料与物体仿真</span></h2>
   <p class="group-lead">
-    <span class="t-en">When off-the-shelf physics engines break on fluids, fabrics, tearing pouches, granular media, or thermal coupling, our Agent patches L1 SI operators and L2 solvers directly — turning every new asset into durable simulation capability.</span>
-    <span class="t-zh" hidden>当原生引擎在流体、织物、包装撕裂、颗粒散体与跨域传热上力不从心时，Agent 直接下探 L1 算子与 L2 求解器打补丁——每造出一件高质量物理资产，底层世界模型与技能库就同步变强一分。</span>
+    <span class="t-en">To practice opening a bag, a robot needs a simulation where pulling at the notch starts a tear and the contents can fall through the opening. These clips show how materials respond to force, heat and contact.</span>
+    <span class="t-zh" hidden>让机器人在仿真里练习撕包装，先得让它拉得开袋子。夹爪拉住哪里、往哪个方向用力，会影响裂口怎么延伸，也决定了里面的东西能不能倒出来。</span>
   </p>
   
   <figure class="demo-item hero-item" data-mod="ca" id="CA01">
     <div class="demo-head">
       <h3><span class="code">CA01</span>
-        <span class="t-en">Create Anything · 8-Domain Multiphysics Teaser</span>
-        <span class="t-zh" hidden>Create Anything · 跨 8 大物理域造物总览 Teaser</span>
+        <span class="t-en">Eight simulations, from opening a bag to tying a knot</span>
+        <span class="t-zh" hidden>从撕开包装到给绳子打结的八个仿真实验</span>
       </h3>
       <span class="meta">
         <span class="t-en">Multiphysics · 30.1s · 5.13 MB</span>
-        <span class="t-zh" hidden>多物理 · 30.1s · 5.13 MB</span>
+        <span class="t-zh" hidden>物理仿真 · 30.1s · 5.13 MB</span>
         · <a href="demos/CA01_create_anything_teaser.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
     </div>
@@ -201,8 +201,8 @@ figcaption {
       <source src="demos/CA01_create_anything_teaser.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Create Anything · 8-Domain Multiphysics Teaser.</strong> Eight physical regimes that break off-the-shelf rigid-body engines: contact searing, pouch tearing, garment folding, thermal phase change, glass fracture, fluid-membrane impact, eddy-current damping, and knot tying.</span>
-      <span class="t-zh" hidden><strong class="cap-title">Create Anything · 跨 8 大物理域造物总览 Teaser。</strong>一镜看全原生引擎难以支撑的 8 类真实物理：明火煎制、包装撕裂卸压、双臂叠衣、受热爆米花、玻璃热冲击、水团冲击防水膜、涡流磁悬浮阻尼与攀岩绳打结。</span>
+      <span class="t-en">Watch what happens after the robot acts. Chips spill through the opening the grippers tear in the bag. Once the rope passes through the loop, pulling the ends tightens the knot.</span>
+      <span class="t-zh" hidden>袋口撕开后，薯片才能倒出来。绳头穿过绳圈后，两端一拉，绳结就会收紧。</span>
     </figcaption>
   </figure>
   <div class="arch-wrap" data-mod="ca">
@@ -296,10 +296,7 @@ figcaption {
     <rect x="622" y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
     <text x="765" y="334" class="wf-note">State Events · ignition / tear / fracture</text>
   </svg>
-  <figcaption>
-    <strong class="cap-title">How Create Anything scales physical coverage.</strong>
-    When native Newton solvers cannot model a real phenomenon, the Agent patches L1 SI operators and L2 coupling directly, validates physics probes before pixels, and promotes verified primitives back into the shared base.
-  </figcaption>
+  <figcaption>When the engine lacks a behavior such as tearing, the agent adds the missing physics, tests it and saves the code for use with other packaging.</figcaption>
 </figure>
 </div>
     <div class="t-zh" hidden>
@@ -311,7 +308,7 @@ figcaption {
       </marker>
     </defs>
 
-    <text x="12" y="22" class="wf-kicker">AGENT 闭环流水线 · 边造资产、边补强底层物理底座</text>
+    <text x="12" y="22" class="wf-kicker">AGENT 闭环流水线 · 为新物体补充物理模型</text>
 
     <rect x="12" y="38" width="196" height="74" rx="3" class="wf-box"/>
     <text x="110" y="64" class="wf-step">01 · 检索复用优先</text>
@@ -328,14 +325,14 @@ figcaption {
     <line x1="442" y1="75" x2="478" y2="75" class="wf-arrow" marker-end="url(#arr-zh)"/>
 
     <rect x="480" y="38" width="196" height="74" rx="3" class="wf-box"/>
-    <text x="578" y="64" class="wf-step">03 · 物理优先双门禁</text>
+    <text x="578" y="64" class="wf-step">03 · 验证物理与加载</text>
     <text x="578" y="84" class="wf-note">物理探针验收先于视觉渲染</text>
     <text x="578" y="99" class="wf-note">干净环境独立加载 OpenUSD</text>
 
     <line x1="676" y1="75" x2="712" y2="75" class="wf-arrow" marker-end="url(#arr-zh)"/>
 
     <rect x="714" y="38" width="194" height="74" rx="3" class="wf-box wf-box-strong"/>
-    <text x="811" y="64" class="wf-step">04 · 沉淀反哺进化</text>
+    <text x="811" y="64" class="wf-step">04 · 保存可复用的代码</text>
     <text x="811" y="84" class="wf-note">抽离通用算子、Solver 补丁</text>
     <text x="811" y="99" class="wf-note">与失效边界回流公共技能库</text>
 
@@ -343,7 +340,7 @@ figcaption {
     <text x="461" y="129" class="wf-small">探针未通过 → 诊断日志驱动自动修补丁</text>
 
     <path d="M 811 112 L 811 154 L 110 154 L 110 114" class="wf-dash" marker-end="url(#arr-zh)"/>
-    <text x="461" y="168" class="wf-small">每造一件新资产，算子池、Solver 与技能库同步变厚</text>
+    <text x="461" y="168" class="wf-small">下一次建模时，优先复用已经验证的代码和技能</text>
 
     <line x1="12" y1="194" x2="908" y2="194" class="wf-rule"/>
 
@@ -386,22 +383,19 @@ figcaption {
     <rect x="622" y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
     <text x="765" y="334" class="wf-note">事件接口 · 点火 / 起裂 / 断裂 / 相变</text>
   </svg>
-  <figcaption>
-    <strong class="cap-title">Create Anything 边造物、边进化的物理底座。</strong>
-    面对原生引擎无法支撑的复杂物理机理，Agent 直接下探 L1/L2 打补丁，经物理探针与干净环境双门禁验收后，将通用算子与求解范式反哺回公共技能库。
-  </figcaption>
+  <figcaption>如果引擎还不能模拟包装袋撕裂，Agent 就会补上计算裂口如何延伸的代码。通过测试后，这段代码可以用在其他包装上。</figcaption>
 </figure>
 </div>
   </div>
   <figure class="demo-item" data-mod="ca" id="CA02">
     <div class="demo-head">
       <h3><span class="code">CA02</span>
-        <span class="t-en">Cross-Domain Multiphysics Coupling (2×2)</span>
-        <span class="t-zh" hidden>跨域多物理双向耦合（四宫格）</span>
+        <span class="t-en">How heat and water change materials</span>
+        <span class="t-zh" hidden>受热、遇水，材料会怎么变？</span>
       </h3>
       <span class="meta">
         <span class="t-en">Multiphysics · 12.0s · 1.09 MB</span>
-        <span class="t-zh" hidden>多物理 · 12.0s · 1.09 MB</span>
+        <span class="t-zh" hidden>物理仿真 · 12.0s · 1.09 MB</span>
         · <a href="demos/CA02_multiphysics_coupling_grid.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
     </div>
@@ -409,19 +403,19 @@ figcaption {
       <source src="demos/CA02_multiphysics_coupling_grid.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Cross-Domain Multiphysics Coupling (2×2).</strong> Thermal conduction, tensile fracture, fluid-membrane momentum transfer, and flame scorching coupled through unified contact, field, and event interfaces.</span>
-      <span class="t-zh" hidden><strong class="cap-title">跨域多物理双向耦合（四宫格）。</strong>传热煎制、热应力玻璃破裂、水团冲击防水膜与烛焰焦化亚麻——全部经由接触、空间场、事件三套统一接口双向求解。</span>
+      <span class="t-en">At bottom left, water weighs down a sheet of fabric. The dip it creates then guides where the water collects. The other panels show meat searing, glass cracking under heat and a candle scorching linen.</span>
+      <span class="t-zh" hidden>看左下角，水落在防水布上，布面被压出凹陷，水又沿着凹陷汇集。其他三个画面展示煎肉、玻璃受热开裂和烛火烤焦亚麻布。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="ca" id="CA03">
     <div class="demo-head">
       <h3><span class="code">CA03</span>
-        <span class="t-en">Garment Folding &amp; Tearable Packaging (2×2)</span>
-        <span class="t-zh" hidden>衣物折叠与可撕裂包装袋（四宫格）</span>
+        <span class="t-en">Folding clothes and tearing open a snack bag</span>
+        <span class="t-zh" hidden>折好一件衣服，撕开一袋薯片</span>
       </h3>
       <span class="meta">
         <span class="t-en">Multiphysics · 13.4s · 1.79 MB</span>
-        <span class="t-zh" hidden>多物理 · 13.4s · 1.79 MB</span>
+        <span class="t-zh" hidden>物理仿真 · 13.4s · 1.79 MB</span>
         · <a href="demos/CA03_fabrics_and_packaging_grid.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
     </div>
@@ -429,19 +423,19 @@ figcaption {
       <source src="demos/CA03_fabrics_and_packaging_grid.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Garment Folding &amp; Tearable Packaging (2×2).</strong> Dual-arm folding on woven shirt and denim alongside dynamic crack propagation, internal pressure release, and granular pouring from sealed pouches.</span>
-      <span class="t-zh" hidden><strong class="cap-title">衣物折叠与可撕裂包装袋（四宫格）。</strong>双臂折叠格纹衬衫与牛仔夹克，对照密封薯片袋/箔膜袋的缺口起裂、表压卸压与内容物倾倒。</span>
+      <span class="t-en">Above, two grippers fold the sleeves of a shirt and a jacket across the body. Below, the grippers pull on either side of a notch. Follow the tear along the bag as it opens wide enough to pour.</span>
+      <span class="t-zh" hidden>上排看两只夹爪如何配合，把衬衫和夹克的袖子折回衣身。下排看包装袋的缺口，两侧一拉，裂口沿袋边展开，袋里的东西就能倒出来。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="ca" id="CA04">
     <div class="demo-head">
       <h3><span class="code">CA04</span>
-        <span class="t-en">Ropes, Ribbon Cables &amp; Volumetric Soft Bodies (2×2)</span>
-        <span class="t-zh" hidden>绳缆扭转打结与三维体积软体（四宫格）</span>
+        <span class="t-en">What springs back after release?</span>
+        <span class="t-zh" hidden>松手后，哪些物体会恢复原状？</span>
       </h3>
       <span class="meta">
         <span class="t-en">Multiphysics · 12.0s · 1.59 MB</span>
-        <span class="t-zh" hidden>多物理 · 12.0s · 1.59 MB</span>
+        <span class="t-zh" hidden>物理仿真 · 12.0s · 1.59 MB</span>
         · <a href="demos/CA04_cables_and_soft_bodies_grid.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
     </div>
@@ -449,19 +443,19 @@ figcaption {
       <source src="demos/CA04_cables_and_soft_bodies_grid.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Ropes, Ribbon Cables &amp; Volumetric Soft Bodies (2×2).</strong> 1D cable topology (dual-arm half knot and 270° FFC ribbon twist) paired with 3D elastic unmolding and MPM plastic indentation.</span>
-      <span class="t-zh" hidden><strong class="cap-title">绳缆扭转打结与三维体积软体（四宫格）。</strong>涵盖一维绳缆双臂打结与 270° 排线扭转，以及三维布丁弹性脱模与 MPM 陶土塑性捏压留痕。</span>
+      <span class="t-en">Compare the bottom panels. The pudding wobbles as it leaves the mold, while the clay keeps the dents left by the fingers. Above, grippers tie a rope and twist a flat cable through 270°.</span>
+      <span class="t-zh" hidden>对比下排的布丁和陶土。布丁脱模后会晃动，陶土被捏过的地方会留下凹痕。上排展示两只夹爪给绳子打结，以及把扁平排线扭转 270°。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="ca" id="CA05">
     <div class="demo-head">
       <h3><span class="code">CA05</span>
-        <span class="t-en">Non-Newtonian Fluids &amp; Granular Phase Change (2×2)</span>
-        <span class="t-zh" hidden>非牛顿流变液体与颗粒相变分选（四宫格）</span>
+        <span class="t-en">Ketchup spreads while toothpaste holds its shape</span>
+        <span class="t-zh" hidden>停止挤压后，番茄酱摊开，牙膏保持原形</span>
       </h3>
       <span class="meta">
         <span class="t-en">Multiphysics · 12.0s · 1.72 MB</span>
-        <span class="t-zh" hidden>多物理 · 12.0s · 1.72 MB</span>
+        <span class="t-zh" hidden>物理仿真 · 12.0s · 1.72 MB</span>
         · <a href="demos/CA05_liquids_and_particles_grid.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
     </div>
@@ -469,19 +463,19 @@ figcaption {
       <source src="demos/CA05_liquids_and_particles_grid.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Non-Newtonian Fluids &amp; Granular Phase Change (2×2).</strong> Yield-stress spread vs. shape retention, miscible stirring, heat-driven popcorn expansion, and robotic magnetic separation of iron filings from quartz sand.</span>
-      <span class="t-zh" hidden><strong class="cap-title">非牛顿流变液体与颗粒相变分选（四宫格）。</strong>对比番茄酱摊开与牙膏保形的屈服流变、牛奶咖啡搅拌扩散、玉米粒受热爆开，以及机械臂磁棒从石英砂中分选铁屑。</span>
+      <span class="t-en">Watch the two plates at top left after squeezing stops. The ketchup spreads out while the toothpaste keeps its ridges. Elsewhere, milk mixes into coffee, kernels pop and a magnet lifts iron filings out of sand.</span>
+      <span class="t-zh" hidden>看左上角两只盘子，牙膏上还能看到挤出来时的条纹。另三组实验展示牛奶在咖啡中混开、玉米粒受热爆开，以及磁棒从砂中吸出铁屑。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="ca" id="CA06">
     <div class="demo-head">
       <h3><span class="code">CA06</span>
-        <span class="t-en">Precision Fasteners, Magnetics &amp; Brittle Fracture (2×2)</span>
-        <span class="t-zh" hidden>精密插拔螺纹、涡流磁阻尼与脆性破碎（四宫格）</span>
+        <span class="t-en">Four tests of fit, motion and impact</span>
+        <span class="t-zh" hidden>插头、螺纹、磁铁与玻璃的四组实验</span>
       </h3>
       <span class="meta">
         <span class="t-en">Multiphysics · 12.0s · 1.5 MB</span>
-        <span class="t-zh" hidden>多物理 · 12.0s · 1.5 MB</span>
+        <span class="t-zh" hidden>物理仿真 · 12.0s · 1.5 MB</span>
         · <a href="demos/CA06_precision_magnetics_fracture_grid.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
     </div>
@@ -489,8 +483,8 @@ figcaption {
       <source src="demos/CA06_precision_magnetics_fracture_grid.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Precision Fasteners, Magnetics &amp; Brittle Fracture (2×2).</strong> Non-convex plug leaf-spring retention, 2.5 mm pitch bolt threading, copper-sleeve eddy-current damping, and drop-height glass fracture into 32 shards.</span>
-      <span class="t-zh" hidden><strong class="cap-title">精密插拔螺纹、涡流磁阻尼与脆性破碎（四宫格）。</strong>三脚插头簧片保持与拔出、M20 螺栓 2.5mm 螺距旋拧、铜套涡流阻尼磁悬浮，以及玻璃瓶高/低落差撞击破碎对照。</span>
+      <span class="t-en">At top left, spring contacts hold the plug in place. At top right, one full turn advances the thread by 2.5 mm. Below, compare bottle drops from two heights and watch the magnet’s motion die down near the copper sleeve.</span>
+      <span class="t-zh" hidden>左上看插头插入后如何被夹住，右上看螺纹每转一圈推进 2.5 毫米。左下看磁铁在铜套附近的振动如何减弱，右下对比玻璃瓶从不同高度落地的结果。</span>
     </figcaption>
   </figure>
 </section>
@@ -501,8 +495,8 @@ figcaption {
   <figure class="demo-item" data-mod="r2s" id="D01">
     <div class="demo-head">
       <h3><span class="code">D01</span>
-        <span class="t-en">Real vs. Sim · Dual-Arm Bolt Sorting</span>
-        <span class="t-zh" hidden>真机 vs 仿真 · 双臂螺栓分拣同屏对照</span>
+        <span class="t-en">Bolt sorting on the real robot and in simulation</span>
+        <span class="t-zh" hidden>同一轮螺栓分拣，真机和仿真同步回放</span>
       </h3>
       <span class="meta">
         <span class="t-en">Real-to-Sim · 30.1s · 3.41 MB</span>
@@ -514,19 +508,19 @@ figcaption {
       <source src="demos/D01_real_to_sim_twin.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Real vs. Sim · Dual-Arm Bolt Sorting.</strong> Side-by-side real robot and digital twin executing the same dual-arm bolt-sorting task — geometry, timing, and appearance stay visually indistinguishable.</span>
-      <span class="t-zh" hidden><strong class="cap-title">真机 vs 仿真 · 双臂螺栓分拣同屏对照。</strong>真机与仿真左右同屏执行同一双臂螺栓分拣任务，几何、动作时序与视觉画面几乎无法分辨哪边是真机、哪边是仿真。</span>
+      <span class="t-en">The real robot is on the left and the simulation on the right. Use the close-ups below to compare when the grippers close and when the bolt lifts off the table.</span>
+      <span class="t-zh" hidden>左边是真机，右边是仿真。先对照两只机械臂的运动，再看下方近景。夹爪什么时候闭合、螺栓什么时候离开桌面，最容易看出两边的动作是否同步。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="r2s" id="D02">
     <div class="demo-head">
       <h3><span class="code">D02</span>
-        <span class="t-en">Rope, Wire, Silicone Tube &amp; Spring Cord Calibration</span>
-        <span class="t-zh" hidden>绳索、铜线、硅胶管与弹簧线物理标定</span>
+        <span class="t-en">How wire, rope and springs bend and recoil</span>
+        <span class="t-zh" hidden>铜线、绳索和弹簧线，弯过之后有什么不同？</span>
       </h3>
       <span class="meta">
-        <span class="t-en">Physics Calibration · 22.7s · 1.93 MB</span>
-        <span class="t-zh" hidden>物理标定 · 22.7s · 1.93 MB</span>
+        <span class="t-en">Simulation · Physics calibration · 22.7s · 1.93 MB</span>
+        <span class="t-zh" hidden>仿真 · 物理标定 · 22.7s · 1.93 MB</span>
         · <a href="demos/D02_deformable_physics_calibration.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
     </div>
@@ -534,8 +528,8 @@ figcaption {
       <source src="demos/D02_deformable_physics_calibration.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Rope, Wire, Silicone Tube &amp; Spring Cord Calibration.</strong> Measured vs. simulated bending, coiling, recoil, and knotting across rope, copper wire, silicone tubing, and coiled spring cords in SI units.</span>
-      <span class="t-zh" hidden><strong class="cap-title">绳索、铜线、硅胶管与弹簧线物理标定。</strong>绳索、退火铜线、硅胶管与螺旋弹簧线在国际单位制下的弯折、盘卷、回弹与打结物理参数标定。</span>
+      <span class="t-en">Look at the curve left in the copper wire after it wraps around a cylinder, then watch how far the spring cord retracts. We use measurements like these to tune how each material bends and rebounds in simulation.</span>
+      <span class="t-zh" hidden>看铜线绕过圆柱后留下的弧度，再看弹簧线松开后缩回多少。我们用这些可以实际测量的变化，调整仿真里不同材料的弯曲和回弹程度。</span>
     </figcaption>
   </figure>
 </section>
@@ -546,8 +540,8 @@ figcaption {
   <figure class="demo-item" data-mod="chart" id="C01">
     <div class="demo-head">
       <h3><span class="code">C01</span>
-        <span class="t-en">Progressive Sim-to-Real Calibration · Gap 95% → 8.7% (12/12)</span>
-        <span class="t-zh" hidden>虚实对齐逐步标定曲线 · Sim-to-Real 差距 95% → 8.7%（标定后 12/12）</span>
+        <span class="t-en">Bolt handovers on hardware improved from 0% to 88.5%</span>
+        <span class="t-zh" hidden>螺栓交接的 Sim2Real 成功率从 0% 提升到 88.5%</span>
       </h3>
       <span class="meta">
         <span class="t-en">Chart · 2000×1125 · 1.39 MB</span>
@@ -556,23 +550,23 @@ figcaption {
       </span>
     </div>
     <a class="media-link" href="charts/C01_sim2real_calibration_gap.png" target="_blank" rel="noopener">
-      <img class="chart-img" src="charts/C01_sim2real_calibration_gap.png" alt="Progressive Sim-to-Real Calibration · Gap 95% → 8.7% (12/12)" loading="lazy">
+      <img class="chart-img" src="charts/C01_sim2real_calibration_gap.png" alt="Sim2Real success on hardware rose from 0% to 88.5%. The gap fell from 95 to 8.7 percentage points." loading="lazy">
     </a>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Progressive Sim-to-Real Calibration · Gap 95% → 8.7% (12/12).</strong> Six layers of physical mismatch calibrated step by step — shrinking the Sim-to-Real gap from 95% down to 8.7% and reaching 12/12 real-world trials after final calibration.</span>
-      <span class="t-zh" hidden><strong class="cap-title">虚实对齐逐步标定曲线 · Sim-to-Real 差距 95% → 8.7%（标定后 12/12）。</strong>逐层定位并标定几何、相机、执行器、接触、反光与温漂 6 类物理误差，将虚实差距从 95% 压至 8.7%，最终标定后真机连续 12/12 成功。</span>
+      <span class="t-en">Initially, 95% of simulated handovers succeeded and none did on hardware. After six stages of calibration and policy updates, simulation reached 97.2% and the robot completed 23 of 26 trials, a gap of 8.7 percentage points. The 12/12 mark refers to a consecutive run after all fixes.</span>
+      <span class="t-zh" hidden>起初，仿真里有 95% 的交接成功，真机一次也没成功。经过六项校准和策略调整，仿真成功率达到 97.2%，真机在 26 次测试中成功了 23 次，差距缩小到 8.7 个百分点。图中的 12/12 指全部修正后的一组连续测试。</span>
     </figcaption>
   </figure>
 </section>
 <section class="group">
-  <h2><span class="t-en">Skill Learning &amp; Recovery</span><span class="t-zh" hidden>技能学习与抗扰动</span></h2>
+  <h2><span class="t-en">Skill Learning &amp; Recovery</span><span class="t-zh" hidden>学习动作与应对干扰</span></h2>
 
   
   <figure class="demo-item" data-mod="sim" id="D03">
     <div class="demo-head">
       <h3><span class="code">D03</span>
-        <span class="t-en">Parallel RL · 0% to 97% in 20 Min (Single RTX 4090)</span>
-        <span class="t-zh" hidden>单卡 4090 并行仿真 · 20 分钟从零学会（0% → 97%）</span>
+        <span class="t-en">Learning to pick from different positions in 20 minutes</span>
+        <span class="t-zh" hidden>20 分钟训练，仿真抓取成功率从 0% 提升到 97%</span>
       </h3>
       <span class="meta">
         <span class="t-en">Simulation · 30.4s · 2.9 MB</span>
@@ -584,15 +578,15 @@ figcaption {
       <source src="demos/D03_parallel_rl_training_20min.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Parallel RL · 0% to 97% in 20 Min (Single RTX 4090).</strong> From random motion at minute 0 to 97% spatial generalization in 20 minutes on a single RTX 4090, zooming out to parallel environments training simultaneously.</span>
-      <span class="t-zh" hidden><strong class="cap-title">单卡 4090 并行仿真 · 20 分钟从零学会（0% → 97%）。</strong>单张 RTX 4090 从零起步 20 分钟练到 97% 空间泛化成功率，末段镜头拉远展示上百个并行仿真环境同时试错。</span>
+      <span class="t-en">Watch the gripper approach the object from different starting positions. In 20 minutes on one RTX 4090, success across positions rose from 0% to 97% in simulation. The final wide shot shows the virtual robots practicing in parallel.</span>
+      <span class="t-zh" hidden>看桌上物体换了位置后，夹爪能不能跟着找到它。右上角记录训练进度。片尾镜头拉远，可以看到上百台虚拟机器人在一张 RTX 4090 上同时练习。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="sim" id="D04">
     <div class="demo-head">
       <h3><span class="code">D04</span>
-        <span class="t-en">Multi-Step Skill Chaining &amp; Disturbance Recovery</span>
-        <span class="t-zh" hidden>多步技能串联与外力扰动自主恢复（开抽屉、抓放棋子）</span>
+        <span class="t-en">Recovering when the arm or the chess piece moves</span>
+        <span class="t-zh" hidden>手臂被拉偏、棋子被推走后，机器人怎么接着做？</span>
       </h3>
       <span class="meta">
         <span class="t-en">Simulation · 30.9s · 1.09 MB</span>
@@ -604,15 +598,15 @@ figcaption {
       <source src="demos/D04_skill_chaining_disturbance_recovery.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Multi-Step Skill Chaining &amp; Disturbance Recovery.</strong> Multi-step drawer opening and chess-piece placement: when the arm is pulled 20 cm off course or the piece is displaced mid-grasp, the policy re-localizes and recovers.</span>
-      <span class="t-zh" hidden><strong class="cap-title">多步技能串联与外力扰动自主恢复（开抽屉、抓放棋子）。</strong>开抽屉与抓放棋子的多步串联：中途机械臂被外力拉偏 20 厘米、棋子被推走或掉落时，系统立刻重新定位并抓回完成。</span>
+      <span class="t-en">After a 20 cm pull, the arm returns to the drawer handle. When the chess piece moves during pickup, the gripper follows it to its new position and places it in the drawer.</span>
+      <span class="t-zh" hidden>机械臂被拉偏 20 厘米后，重新靠近抽屉把手。接着，棋子在抓取途中被推走，夹爪转向它的新位置，再把它放进抽屉。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="sim" id="D17">
     <div class="demo-head">
       <h3><span class="code">D17</span>
-        <span class="t-en">8 Photorealistic Household &amp; Tool Tasks (Two 2×2 Grids)</span>
-        <span class="t-zh" hidden>8 项写实生活与工具任务（双组四宫格顺序连播）</span>
+        <span class="t-en">Eight household tasks, from sorting tools to putting dishes away</span>
+        <span class="t-zh" hidden>从整理工具到收好碗，机器人怎样完成多步操作？</span>
       </h3>
       <span class="meta">
         <span class="t-en">Simulation · 16.1s · 1.54 MB</span>
@@ -624,8 +618,8 @@ figcaption {
       <source src="demos/D17_photorealistic_multi_embodiment_tasks.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">8 Photorealistic Household &amp; Tool Tasks (Two 2×2 Grids).</strong> Two consecutive 2×2 grids across dual-arm, single-arm, and humanoid embodiments: tool sorting, laptop &amp; headphone storage, toast making, liquid pouring, followed by humanoid tray placement, bowl stacking, and drawer organization.</span>
-      <span class="t-zh" hidden><strong class="cap-title">8 项写实生活与工具任务（双组四宫格顺序连播）。</strong>两组四宫格顺序连播，覆盖双臂、单臂与人形机器人本体：前组为工具分类收纳、笔记本与耳机收纳、制作吐司、液体倾倒；后组为人形成托盘摆放、密集桌面碗堆叠、开抽屉整理与碗入抽屉。</span>
+      <span class="t-en">Start at the top left, where the robot sorts scattered tools. In the second grid, watch the bottom right. The robot has to open the drawer far enough for the bowl to clear the edge.</span>
+      <span class="t-zh" hidden>第一组看左上角，机器人要把散落的工具分开放好。第二组看右下角，把碗收进抽屉之前，机器人得先把抽屉拉到足够宽，让碗能越过抽屉边缘。</span>
     </figcaption>
   </figure>
 </section>
@@ -636,8 +630,8 @@ figcaption {
   <figure class="demo-item" data-mod="sim" id="D05">
     <div class="demo-head">
       <h3><span class="code">D05</span>
-        <span class="t-en">5 Dexterous Tasks · Cup Nesting, Pipetting &amp; Bulb Threading</span>
-        <span class="t-zh" hidden>5 项灵巧任务 · 叠杯、移液与手内旋拧灯泡</span>
+        <span class="t-en">How robotic fingers stack cups, pipette and screw in a bulb</span>
+        <span class="t-zh" hidden>叠杯、移液、拧灯泡，手指如何配合？</span>
       </h3>
       <span class="meta">
         <span class="t-en">Simulation · 32.0s · 3.79 MB</span>
@@ -649,15 +643,15 @@ figcaption {
       <source src="demos/D05_automated_5_dexterous_skills.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">5 Dexterous Tasks · Cup Nesting, Pipetting &amp; Bulb Threading.</strong> Five dexterous experts synthesized automatically from natural-language and reference inputs — cup nesting, unseen 8 oz cups, pipetting, and in-hand bulb threading.</span>
-      <span class="t-zh" hidden><strong class="cap-title">5 项灵巧任务 · 叠杯、移液与手内旋拧灯泡。</strong>仅靠自然语言与少量参考输入全自动生成的 5 项灵巧 RL 专家，涵盖叠杯、未见 8oz 纸杯、移液枪操作与手内旋拧灯泡。</span>
+      <span class="t-en">We generated control policies for five simulated tasks from text and a few references. Watch the bulb in the final clip. The fingers shift their grip between turns so they can keep rotating it.</span>
+      <span class="t-zh" hidden>我们用文字和少量参考材料自动生成了五项仿真任务的控制策略。留意最后的灯泡，每转过一小段，手指就要换个位置，才能继续拧。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="sim" id="D06">
     <div class="demo-head">
       <h3><span class="code">D06</span>
-        <span class="t-en">6 Dexterous Tasks · Chopsticks, Carabiner, LEGO, Battery, Bottle &amp; Caliper</span>
-        <span class="t-zh" hidden>6 项灵巧任务 · 筷子、登山扣、乐高、换电池、拧瓶盖与卡尺</span>
+        <span class="t-en">Using chopsticks and calipers with robotic hands</span>
+        <span class="t-zh" hidden>同一双手怎样用筷子和卡尺？</span>
       </h3>
       <span class="meta">
         <span class="t-en">Simulation · 35.1s · 3.76 MB</span>
@@ -669,15 +663,15 @@ figcaption {
       <source src="demos/D06_six_dexterous_manipulation_tasks.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">6 Dexterous Tasks · Chopsticks, Carabiner, LEGO, Battery, Bottle &amp; Caliper.</strong> Six contact-rich multi-finger tasks in one continuous reel: chopsticks, carabiner clipping, LEGO assembly, battery swap, bottle unscrewing, and vernier caliper measurement.</span>
-      <span class="t-zh" hidden><strong class="cap-title">6 项灵巧任务 · 筷子、登山扣、乐高、换电池、拧瓶盖与卡尺。</strong>多指灵巧手连续完成 6 项高频接触精细任务：夹筷子、扣登山扣、拼乐高、换电池、拧瓶盖与游标卡尺测量。</span>
+      <span class="t-en">At the start, the fingers bring two chopstick tips together to pick up a small object. At the end, they slide a caliper jaw along the beam until both jaws touch the object.</span>
+      <span class="t-zh" hidden>开头，手指控制两根筷子的间距，夹起桌上的小物件。片尾，手指沿着尺身推动滑块，让卡尺的两个量爪贴住物体两侧。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="sim" id="D07">
     <div class="demo-head">
       <h3><span class="code">D07</span>
-        <span class="t-en">Chopsticks, Caliper, 4 Unseen Batteries &amp; 4 Bottles</span>
-        <span class="t-zh" hidden>筷子、卡尺、4 种未见电池与 4 种瓶盖拧开</span>
+        <span class="t-en">Can the robot handle unfamiliar batteries and bottle caps?</span>
+        <span class="t-zh" hidden>换了电池和瓶盖，机器人还会操作吗？</span>
       </h3>
       <span class="meta">
         <span class="t-en">Simulation · 35.5s · 3.67 MB</span>
@@ -689,8 +683,8 @@ figcaption {
       <source src="demos/D07_cross_object_skill_generalization.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Chopsticks, Caliper, 4 Unseen Batteries &amp; 4 Bottles.</strong> Single learned skill family generalizing directly across four unseen batteries and four unseen bottles without task-specific scripting.</span>
-      <span class="t-zh" hidden><strong class="cap-title">筷子、卡尺、4 种未见电池与 4 种瓶盖拧开。</strong>同一套技能策略直接泛化至 4 种未见电池与 4 种未见瓶盖尺寸，无需针对单件物体重新写死规则。</span>
+      <span class="t-en">The second half shows four batteries and four cap sizes held out of training. Each task uses its original policy. Compare how far the fingers open and where they make contact across the four views.</span>
+      <span class="t-zh" hidden>后半段并排展示了训练时没见过的四种电池和四种瓶盖。每项任务沿用原来的控制策略。对照四个画面，看手指落在哪里、张开多大。</span>
     </figcaption>
   </figure>
 </section>
@@ -701,8 +695,8 @@ figcaption {
   <figure class="demo-item" data-mod="real" id="D08">
     <div class="demo-head">
       <h3><span class="code">D08</span>
-        <span class="t-en">Real Dual-Arm Precision Manipulation (8x)</span>
-        <span class="t-zh" hidden>真机双臂高精度协同操作（8x）</span>
+        <span class="t-en">One arm holds steady while the other lines up from above</span>
+        <span class="t-zh" hidden>一只机械臂保持位置，另一只反复靠近对准</span>
       </h3>
       <span class="meta">
         <span class="t-en">Real Hardware · 29.9s · 1.94 MB</span>
@@ -714,15 +708,15 @@ figcaption {
       <source src="demos/D08_real_bimanual_precision_8x.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Real Dual-Arm Precision Manipulation (8x).</strong> Real dual-arm hardware executing continuous high-precision coordinated manipulation in a clean studio setup (8x speed).</span>
-      <span class="t-zh" hidden><strong class="cap-title">真机双臂高精度协同操作（8x）。</strong>真机双臂在洁净棚拍环境下连续执行高精度协同作业（8x 加速），动作干脆连贯。</span>
+      <span class="t-en">At 8× speed, watch the wrist of the arm on the left. The right gripper repeatedly approaches it from above, lifts away and returns to the same spot before the arms separate.</span>
+      <span class="t-zh" hidden>画面以 8 倍速播放。看左边机械臂的腕部，右边的夹爪多次从上方靠近、抬起，再回到同一处。最后两臂分开。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="real" id="D09">
     <div class="demo-head">
       <h3><span class="code">D09</span>
-        <span class="t-en">Real Dual-Arm M6 Bolt Handover (3 Cycles)</span>
-        <span class="t-zh" hidden>真机双臂 M6 螺栓空中交接（连续 3 轮）</span>
+        <span class="t-en">Three consecutive midair bolt handovers</span>
+        <span class="t-zh" hidden>两只机械臂在空中交接螺栓，连续完成三轮</span>
       </h3>
       <span class="meta">
         <span class="t-en">Real Hardware · 28.0s · 3.57 MB</span>
@@ -734,15 +728,15 @@ figcaption {
       <source src="demos/D09_real_m6_bolt_handover.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Real Dual-Arm M6 Bolt Handover (3 Cycles).</strong> Real dual-arm M6 bolt grasping, mid-air handover, and placement across three consecutive cycles after progressive Sim-to-Real calibration.</span>
-      <span class="t-zh" hidden><strong class="cap-title">真机双臂 M6 螺栓空中交接（连续 3 轮）。</strong>经过渐进物理标定后的真机双臂 M6 小螺栓抓取、空中交接与放置，连续 3 轮一次通过。</span>
+      <span class="t-en">The right arm picks a bolt from its bin. The left arm takes it in midair and drops it into the other bin. Watch the timing at the handoff. The left gripper must secure the bolt before the right lets go.</span>
+      <span class="t-zh" hidden>右臂从右侧料盒取出一颗螺栓，左臂接过来，放进左侧料盒。最关键的是两只夹爪碰面的瞬间，左边夹稳了，右边才能松开。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="real" id="D10">
     <div class="demo-head">
       <h3><span class="code">D10</span>
-        <span class="t-en">Real Arm · Power-Strip, Socket Insertion &amp; Marker Capping</span>
-        <span class="t-zh" hidden>真机单臂 · 排插插座插拔与白板笔合盖</span>
+        <span class="t-en">Plugging into a socket and capping a marker</span>
+        <span class="t-zh" hidden>把插头插进插座，给白板笔盖上笔帽</span>
       </h3>
       <span class="meta">
         <span class="t-en">Real Hardware · 30.5s · 1.8 MB</span>
@@ -754,15 +748,15 @@ figcaption {
       <source src="demos/D10_real_insertion_and_marker_capping.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Real Arm · Power-Strip, Socket Insertion &amp; Marker Capping.</strong> Real single-arm contact-rich insertion across power-strip and socket stations, followed by close-up marker capping.</span>
-      <span class="t-zh" hidden><strong class="cap-title">真机单臂 · 排插插座插拔与白板笔合盖。</strong>真机单臂在排插与插座双工位完成富接触精密插拔，紧接白板笔精准合盖特写。</span>
+      <span class="t-en">The plug pins have to line up with their sockets at the same time. For the marker, the tip has to clear the rim of the cap before the arm can press straight down.</span>
+      <span class="t-zh" hidden>插头的几根插脚要同时对准插孔。换成白板笔，笔尖要先进入狭窄的帽口，机械臂才能沿着笔身的方向把笔帽压紧。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="real" id="D11">
     <div class="demo-head">
       <h3><span class="code">D11</span>
-        <span class="t-en">Real Arm · 14-Streak Continuous Bolt Clearing</span>
-        <span class="t-zh" hidden>真机连续 14 轮金属螺栓分拣</span>
+        <span class="t-en">14 consecutive rounds of bolt sorting</span>
+        <span class="t-zh" hidden>真机连续分拣 14 轮螺栓</span>
       </h3>
       <span class="meta">
         <span class="t-en">Real Hardware · 27.8s · 2.73 MB</span>
@@ -774,15 +768,15 @@ figcaption {
       <source src="demos/D11_real_continuous_endurance.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Real Arm · 14-Streak Continuous Bolt Clearing.</strong> Top-down view of 14 consecutive real-world metal bolt-clearing runs, verifying stability under continuous operation and thermal drift.</span>
-      <span class="t-zh" hidden><strong class="cap-title">真机连续 14 轮金属螺栓分拣。</strong>俯视视角记录真机连续 14 轮不间断金属螺栓分拣，验证长时连续运行与热漂移下的稳定性。</span>
+      <span class="t-en">Follow the clock at top left through the accelerated footage. The gripper picks one bolt at a time from the pile on the right. Compare the contents of the left bin at the start and finish.</span>
+      <span class="t-zh" hidden>这段加速视频记录了约四分半钟的连续作业。右边盒里的螺栓堆在一起，夹爪每次只取一颗。对比开头和结尾，左边盒里已经积了十几颗。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="real" id="D12">
     <div class="demo-head">
       <h3><span class="code">D12</span>
-        <span class="t-en">Real Arm · Cluttered Bin Clearing (Overhead + Wrist View)</span>
-        <span class="t-zh" hidden>真机单臂 · 杂物箱逐件清空（全局 + 腕部双视角）</span>
+        <span class="t-en">Emptying a bin through the robot’s wrist camera</span>
+        <span class="t-zh" hidden>从满箱到空箱，夹爪每次看见什么？</span>
       </h3>
       <span class="meta">
         <span class="t-en">Real Hardware · 30.0s · 3.84 MB</span>
@@ -794,8 +788,8 @@ figcaption {
       <source src="demos/D12_real_cluttered_bin_clearing.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Real Arm · Cluttered Bin Clearing (Overhead + Wrist View).</strong> Overhead and wrist cameras capturing a real arm clearing a cluttered bin of mixed rigid and soft items down to an empty-bin check.</span>
-      <span class="t-zh" hidden><strong class="cap-title">真机单臂 · 杂物箱逐件清空（全局 + 腕部双视角）。</strong>全局与腕部双视角记录真机单臂逐件清空软硬混杂的杂物箱，直至空箱复检完成。</span>
+      <span class="t-en">The overhead view on the left shows the workbench. The wrist camera on the right reveals what becomes reachable after each pick. At the end, it scans the bottom of the empty bin.</span>
+      <span class="t-zh" hidden>左边俯拍整个工位，右边是夹爪旁的相机。对照两边看，每拿走一件东西，底下就会露出新的抓取位置。最后，腕部相机扫过空箱底部。</span>
     </figcaption>
   </figure>
 </section>
@@ -806,8 +800,8 @@ figcaption {
   <figure class="demo-item" data-mod="sim" id="D13">
     <div class="demo-head">
       <h3><span class="code">D13</span>
-        <span class="t-en">Wire Harness, Silicone Cable, Red PE Bag &amp; Foam Wrap</span>
-        <span class="t-zh" hidden>端子线束、硅胶线、红色塑料膜袋与珍珠棉包裹</span>
+        <span class="t-en">Picking up loose cables, thin bags and foam wrap</span>
+        <span class="t-zh" hidden>线束会垂下来，薄膜会起皱，夹爪该抓哪里？</span>
       </h3>
       <span class="meta">
         <span class="t-en">Simulation · 26.3s · 1.64 MB</span>
@@ -819,15 +813,15 @@ figcaption {
       <source src="demos/D13_industrial_cables_and_film.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Wire Harness, Silicone Cable, Red PE Bag &amp; Foam Wrap.</strong> Industrial non-rigid manipulation across braided lug wire harnesses, high-voltage silicone cables, red PE ziplock bags, and EPE pearl-cotton wrapping.</span>
-      <span class="t-zh" hidden><strong class="cap-title">端子线束、硅胶线、红色塑料膜袋与珍珠棉包裹。</strong>覆盖产线最难处理的 4 类非刚性物料：汽车端子线束、高压硅胶线、红色 PE 自封袋与珍珠棉包裹。</span>
+      <span class="t-en">Three cameras show the same pick. The wrist view on the right shows where the gripper catches the cable or bag. The side view in the middle shows how the load bends as it clears the rim.</span>
+      <span class="t-zh" hidden>三个视角同步回放同一次抓取。右边看夹爪夹住线束或袋子的哪个部位，中间看物料提起后如何弯折，能不能越过箱沿。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="sim" id="D14">
     <div class="demo-head">
       <h3><span class="code">D14</span>
-        <span class="t-en">10-Category Bin Clearing &amp; Kitting</span>
-        <span class="t-zh" hidden>10 类物料料箱分拣与整箱清空</span>
+        <span class="t-en">Clearing a bin one part at a time across ten part types</span>
+        <span class="t-zh" hidden>从一堆零件里逐件抓取，直到清空料箱</span>
       </h3>
       <span class="meta">
         <span class="t-en">Simulation · 30.7s · 5.33 MB</span>
@@ -839,15 +833,15 @@ figcaption {
       <source src="demos/D14_industrial_bin_clearing.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">10-Category Bin Clearing &amp; Kitting.</strong> Full-bin clearing and kitting across ten distinct industrial and household item categories in pure simulation.</span>
-      <span class="t-zh" hidden><strong class="cap-title">10 类物料料箱分拣与整箱清空。</strong>纯仿真环境下对 10 类不同工业与日用物料进行大规模整箱清空与分拣配料。</span>
+      <span class="t-en">The simulation covers ten types of parts. Follow each transfer between bins in the main view. The inset shows how the gripper fits between overlapping parts to lift one at a time.</span>
+      <span class="t-zh" hidden>这组仿真测试了十类物料。大画面看零件怎样从一个箱子移到另一个箱子，右上角看夹爪怎样伸进重叠的零件之间，单独取出一件。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="sim" id="D15">
     <div class="demo-head">
       <h3><span class="code">D15</span>
-        <span class="t-en">Dynamic Tossing &amp; Sorting · Randomized Mass &amp; Moving Tray (1x)</span>
-        <span class="t-zh" hidden>动态抛投分拣 · 随机质量与移动料盘（1x 原速）</span>
+        <span class="t-en">Nine throws from a moving tray into the correct bins</span>
+        <span class="t-zh" hidden>料盘在移动，机器人连续把 9 件物料抛进对应的箱子</span>
       </h3>
       <span class="meta">
         <span class="t-en">Simulation · 15.6s · 1.42 MB</span>
@@ -859,15 +853,15 @@ figcaption {
       <source src="demos/D15_dynamic_tossing_sorting_1x.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Dynamic Tossing &amp; Sorting · Randomized Mass &amp; Moving Tray (1x).</strong> Real-time (1x) dynamic tossing into target bins under randomized object mass (0.71–1.30x) and a continuously moving tray.</span>
-      <span class="t-zh" hidden><strong class="cap-title">动态抛投分拣 · 随机质量与移动料盘（1x 原速）。</strong>1x 原速动态抛投分拣：物料质量在 0.71–1.30 倍随机变化、料盘持续移动的情况下，仍能准确抛入对应目标箱。</span>
+      <span class="t-en">The tray and three bins shift every two to three seconds. Object mass varies from 0.71 to 1.30 times the reference mass. Watch the bottom-right counter during this real-time simulation replay. All nine throws land in the correct bins.</span>
+      <span class="t-zh" hidden>每隔两三秒，料盘和三个目标箱就会换位置，物料重量也在基准值的 0.71 到 1.30 倍之间变化。原速回放中，右下角逐次记录落点是否正确，最后是 9/9。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="sim" id="D16">
     <div class="demo-head">
       <h3><span class="code">D16</span>
-        <span class="t-en">Precision Nut Threading onto Bolt</span>
-        <span class="t-zh" hidden>单臂精密拧金属螺母上螺栓</span>
+        <span class="t-en">Starting a nut on a bolt and turning it down the thread</span>
+        <span class="t-zh" hidden>把螺母对准螺栓，一圈圈拧下去</span>
       </h3>
       <span class="meta">
         <span class="t-en">Simulation · 20.8s · 2.08 MB</span>
@@ -879,8 +873,8 @@ figcaption {
       <source src="demos/D16_precision_nut_threading.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en"><strong class="cap-title">Precision Nut Threading onto Bolt.</strong> Contact-rich threaded fastening: aligning, engaging, and threading a metal nut smoothly onto an upright bolt.</span>
-      <span class="t-zh" hidden><strong class="cap-title">单臂精密拧金属螺母上螺栓。</strong>富接触精密螺纹装配：机械臂精准对准、咬合并将金属螺母平稳旋拧到竖直螺栓上。</span>
+      <span class="t-en">In the close-up, look at the gap beneath the nut. Once the threads engage, the gap shrinks with each turn of the gripper.</span>
+      <span class="t-zh" hidden>看后半段的特写。螺母刚套上去时，底部和台面之间还有一段距离。螺纹咬合后，夹爪每转一段，螺母就沿着螺栓往下走一点。</span>
     </figcaption>
   </figure>
 </section>
