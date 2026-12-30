@@ -489,7 +489,7 @@ figcaption {
   </figure>
 </section>
 <section class="group">
-  <h2><span class="t-en">Calibrating robot motion and cable bending in simulation</span><span class="t-zh" hidden>用实测数据校准仿真中的机械臂动作和线缆弯曲程度</span></h2>
+  <h2><span class="t-en">Matching simulation to reality and randomizing visuals</span><span class="t-zh" hidden>虚实对齐与多场景视觉随机化</span></h2>
 
   
   <figure class="demo-item" data-mod="r2s" id="D01">
@@ -514,22 +514,22 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="r2s" id="D02">
     <div class="demo-head">
-      <h3>
-        <span class="t-en">How wire, rope and springs bend and recoil</span>
-        <span class="t-zh" hidden>铜线、绳索和弹簧线，弯过之后有什么不同？</span>
+      <h3><span class="code">D02</span>
+        <span class="t-en">Four rooms, lighting setups, camera angles and materials for one handover</span>
+        <span class="t-zh" hidden>同一双臂交接任务，在四种背景、光照、视角与材质下同步渲染</span>
       </h3>
       <span class="meta">
-        <span class="t-en">Simulation · Physics calibration · 22.7s · 1.93 MB</span>
-        <span class="t-zh" hidden>仿真 · 物理标定 · 22.7s · 1.93 MB</span>
-        · <a href="demos/D02_deformable_physics_calibration.mp4" target="_blank" rel="noopener">MP4</a>
+        <span class="t-en">Visual Randomization · 4.7s · 1.28 MB</span>
+        <span class="t-zh" hidden>视觉随机化 · 4.7s · 1.28 MB</span>
+        · <a href="demos/D02_visual_domain_randomization.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
     </div>
-    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D02_deformable_physics_calibration.jpg">
-      <source src="demos/D02_deformable_physics_calibration.mp4" type="video/mp4">
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D02_visual_domain_randomization.jpg">
+      <source src="demos/D02_visual_domain_randomization.mp4" type="video/mp4">
     </video>
     <figcaption>
-      <span class="t-en">Look at the curve left in the copper wire after it wraps around a cylinder, then watch how far the spring cord retracts. We use measurements like these to tune how each material bends and rebounds in simulation.</span>
-      <span class="t-zh" hidden>看铜线绕过圆柱后留下的弧度，再看弹簧线松开后缩回多少。我们用这些可以实际测量的变化，调整仿真里不同材料的弯曲和回弹程度。</span>
+      <span class="t-en">The same dual-arm butter handover trajectory rendered across four distinct rooms, lighting setups, camera angles and surface materials, with synchronized wrist-camera views for visual randomization.</span>
+      <span class="t-zh" hidden>同一条双臂交接轨迹同步渲染到四种不同房间背景、光照条件、相机视角与表面材质中，右上角附带实时腕部相机画面，展示多维度视觉随机化能力。</span>
     </figcaption>
   </figure>
 </section>
