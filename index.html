@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="AXIS Robotics · Curated Physical Capability & Multiphysics Demo Showcase">
+<meta property="og:title" content="AXIS Robotics · Demo Showcase">
+<meta property="og:description" content="Create Anything multiphysics, Real-to-Sim alignment, dexterous skills, and real-world robotic manipulation.">
+<meta property="og:image" content="https://murphyzhao04.github.io/axis-demo-showcase/posters/CA01_create_anything_teaser.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%233cb9b3'/%3E%3C/svg%3E">
+<title>AXIS Robotics · Physical Capability Showcase</title>
+<style>
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/outfit-latin.woff2") format("woff2");
+}
+:root {
+  --ground: #000000;
+  --panel: #0e0e12;
+  --ink: #ececf0;
+  --muted: #9a9aa6;
+  --border: #26262c;
+  --accent: #3cb9b3;
+  --sans: "Outfit", -apple-system, BlinkMacSystemFont, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --radius: 4px;
+}
+[data-theme="light"] {
+  --ground: #ffffff;
+  --panel: #f6f8f9;
+  --ink: #172329;
+  --muted: #657680;
+  --border: #e1e6ea;
+  --accent: #1f6f6b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.shell { max-width: 960px; margin: 0 auto; padding: 0 32px 96px; }
+
+.masthead {
+  position: sticky; top: 0; z-index: 30;
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  padding: 15px 0;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 16px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink);
+  white-space: nowrap;
+}
+.brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+.nav-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.filters { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.filters button {
+  background: none; border: 0; padding: 2px 0; font: inherit;
+  color: var(--muted); cursor: pointer; transition: color .15s;
+}
+.filters button:hover { color: var(--ink); }
+.filters button.active { color: var(--ink); font-weight: 600; box-shadow: inset 0 -1.5px 0 var(--ink); }
+
+.ctrl-group { display: flex; gap: 8px; }
+.ctrl-btn {
+  font: 500 12.5px/1.3 var(--sans);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 5px 10px; background: transparent; color: var(--ink);
+  cursor: pointer; transition: border-color .15s, color .15s;
+}
+.ctrl-btn:hover { border-color: var(--muted); }
+
+.intro { max-width: 680px; margin: 54px 0 42px; }
+.intro h1 {
+  font-size: clamp(28px, 3.6vw, 40px); font-weight: 600;
+  letter-spacing: -0.03em; line-height: 1.16; margin: 0 0 16px; color: var(--ink);
+}
+.intro p { margin: 0; font-size: 17px; line-height: 1.62; color: var(--muted); }
+
+.group { margin-top: 76px; }
+.group:first-of-type { margin-top: 24px; }
+.group h2 {
+  font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25;
+  color: var(--ink); margin: 0 0 14px; padding-top: 26px; border-top: 1px solid var(--border);
+}
+.group-lead { max-width: 680px; margin: 0 0 34px; font-size: 16px; line-height: 1.62; color: var(--muted); }
+
+.demo-item { margin: 0 0 54px; }
+.hero-item { margin-bottom: 42px; }
+.demo-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.demo-head h3 {
+  font-size: 17.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35;
+  margin: 0; color: var(--ink);
+}
+.code {
+  color: var(--muted); font-weight: 500; font-size: 14px;
+  margin-right: 10px; font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+}
+.meta { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+video {
+  display: block; width: 100%; height: auto;
+  background: #000; border-radius: var(--radius);
+}
+img.chart-img {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--radius); border: 1px solid var(--border);
+}
+figcaption {
+  max-width: 740px; margin-top: 11px;
+  font-size: 14px; line-height: 1.55; color: var(--muted);
+}
+.cap-title { color: var(--ink); font-weight: 600; }
+
+/* Poke & Wiggle style wireframe SVG diagram */
+.arch-wrap { margin: 0 0 58px; }
+.arch-figure { margin: 0; }
+.wf-svg { width: 100%; height: auto; display: block; color: var(--ink); }
+.wf-svg text { font-family: var(--sans); }
+.wf-kicker { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; fill: var(--muted); }
+.wf-step { font-size: 14.5px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+.wf-note { font-size: 12px; font-weight: 400; fill: var(--muted); text-anchor: middle; }
+.wf-small { font-size: 11.5px; font-weight: 500; fill: var(--muted); text-anchor: middle; }
+.wf-box { fill: none; stroke: var(--muted); stroke-width: 1.25px; stroke-opacity: 0.75; }
+.wf-box-strong { stroke: var(--ink); stroke-width: 1.9px; stroke-opacity: 1; }
+.wf-box-muted { fill: none; stroke: var(--border); stroke-width: 1.2px; }
+.wf-arrow { fill: none; stroke: var(--ink); stroke-width: 1.4px; }
+.wf-dash { fill: none; stroke: var(--muted); stroke-width: 1.25px; stroke-dasharray: 3.5 4.5; }
+.wf-rule { stroke: var(--border); stroke-width: 1px; }
+
+.hidden-item { display: none !important; }
+
+@media (max-width: 720px) {
+  .shell { padding: 0 18px 64px; }
+  .filters { display: none; }
+  .intro { margin: 32px 0 28px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="masthead">
+  <div class="brand"><span class="brand-dot" aria-hidden="true"></span>AXIS Robotics</div>
+  <div class="nav-right">
+    <div class="filters" role="tablist">
+      <button type="button" class="active" data-filter="all"><span class="t-en">All (24)</span><span class="t-zh" hidden>全部 (24)</span></button>
+      <button type="button" data-filter="ca"><span class="t-en">Create Anything (6)</span><span class="t-zh" hidden>多物理造物 (6)</span></button>
+      <button type="button" data-filter="r2s"><span class="t-en">Real-to-Sim (2)</span><span class="t-zh" hidden>虚实对齐 (2)</span></button>
+      <button type="button" data-filter="real"><span class="t-en">Real (5)</span><span class="t-zh" hidden>真机实拍 (5)</span></button>
+      <button type="button" data-filter="sim"><span class="t-en">Skills &amp; Tasks (10)</span><span class="t-zh" hidden>技能与产线 (10)</span></button>
+      <button type="button" data-filter="chart"><span class="t-en">Charts (1)</span><span class="t-zh" hidden>图表 (1)</span></button>
+    </div>
+    <div class="ctrl-group">
+      <button type="button" id="theme-btn" class="ctrl-btn">Light</button>
+      <button type="button" id="lang-btn" class="ctrl-btn">中文</button>
+    </div>
+  </div>
+</header>
+
+<section class="intro">
+  <h1>
+    <span class="t-en">Turning general intelligence into verifiable physical capabilities.</span>
+    <span class="t-zh" hidden>把通用智能转化为可验证的物理世界能力。</span>
+  </h1>
+  <p>
+    <span class="t-en">Create Anything builds physics-grounded multiphysics worlds from the operator layer up; Real-to-Sim aligns simulation with hardware; Agent-to-Skill consolidates exploration into reliable real-world execution.</span>
+    <span class="t-zh" hidden>Create Anything 从底层物理算子出发构建复杂多物理世界，Real-to-Sim 将仿真与真机物理对齐，Agent-to-Skill 把算力探索沉淀为稳定可部署的真机技能。</span>
+  </p>
+</section>
+
+<main>
+
+<section class="group">
+  <h2><span class="t-en">Create Anything · Multiphysics</span><span class="t-zh" hidden>Create Anything · 多物理造物引擎</span></h2>
+  <p class="group-lead">
+    <span class="t-en">When off-the-shelf physics engines break on fluids, fabrics, tearing pouches, granular media, or thermal coupling, our Agent patches L1 SI operators and L2 solvers directly — turning every new asset into durable simulation capability.</span>
+    <span class="t-zh" hidden>当原生引擎在流体、织物、包装撕裂、颗粒散体与跨域传热上力不从心时，Agent 直接下探 L1 算子与 L2 求解器打补丁——每造出一件高质量物理资产，底层世界模型与技能库就同步变强一分。</span>
+  </p>
+  
+  <figure class="demo-item hero-item" data-mod="ca" id="CA01">
+    <div class="demo-head">
+      <h3><span class="code">CA01</span>
+        <span class="t-en">Create Anything · 8-Domain Multiphysics Teaser</span>
+        <span class="t-zh" hidden>Create Anything · 跨 8 大物理域造物总览 Teaser</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Multiphysics · 30.1s · 5.13 MB</span>
+        <span class="t-zh" hidden>多物理 · 30.1s · 5.13 MB</span>
+        · <a href="demos/CA01_create_anything_teaser.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="auto" data-play-in-view poster="posters/CA01_create_anything_teaser.jpg">
+      <source src="demos/CA01_create_anything_teaser.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Create Anything · 8-Domain Multiphysics Teaser.</strong> Eight physical regimes that break off-the-shelf rigid-body engines: contact searing, pouch tearing, garment folding, thermal phase change, glass fracture, fluid-membrane impact, eddy-current damping, and knot tying.</span>
+      <span class="t-zh" hidden><strong class="cap-title">Create Anything · 跨 8 大物理域造物总览 Teaser。</strong>一镜看全原生引擎难以支撑的 8 类真实物理：明火煎制、包装撕裂卸压、双臂叠衣、受热爆米花、玻璃热冲击、水团冲击防水膜、涡流磁悬浮阻尼与攀岩绳打结。</span>
+    </figcaption>
+  </figure>
+  <div class="arch-wrap" data-mod="ca">
+    <div class="t-en">
+<figure class="arch-figure">
+  <svg class="wf-svg" viewBox="0 0 920 356" role="img" aria-label="Create Anything architecture: 4-stage Agent closed loop over L1-L5 decoupled stack">
+    <defs>
+      <marker id="arr-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- Row 1: 4-Stage Agent Closed Loop -->
+    <text x="12" y="22" class="wf-kicker">AGENT CLOSED LOOP · BUILD ASSETS &amp; EVOLVE THE ENGINE</text>
+
+    <rect x="12" y="38" width="196" height="74" rx="3" class="wf-box"/>
+    <text x="110" y="64" class="wf-step">01 · Retrieve &amp; Reuse</text>
+    <text x="110" y="84" class="wf-note">Native Newton / VBD / Style3D</text>
+    <text x="110" y="99" class="wf-note">&amp; existing SI operators first</text>
+
+    <line x1="208" y1="75" x2="244" y2="75" class="wf-arrow" marker-end="url(#arr-en)"/>
+
+    <rect x="246" y="38" width="196" height="74" rx="3" class="wf-box"/>
+    <text x="344" y="64" class="wf-step">02 · Patch L1 / L2</text>
+    <text x="344" y="84" class="wf-note">Write SI kernels &amp; solver</text>
+    <text x="344" y="99" class="wf-note">coupling when native falls short</text>
+
+    <line x1="442" y1="75" x2="478" y2="75" class="wf-arrow" marker-end="url(#arr-en)"/>
+
+    <rect x="480" y="38" width="196" height="74" rx="3" class="wf-box"/>
+    <text x="578" y="64" class="wf-step">03 · Dual-Gate Check</text>
+    <text x="578" y="84" class="wf-note">Physics probes before visuals</text>
+    <text x="578" y="99" class="wf-note">Clean-env OpenUSD reload</text>
+
+    <line x1="676" y1="75" x2="712" y2="75" class="wf-arrow" marker-end="url(#arr-en)"/>
+
+    <rect x="714" y="38" width="194" height="74" rx="3" class="wf-box wf-box-strong"/>
+    <text x="811" y="64" class="wf-step">04 · Distill &amp; Evolve</text>
+    <text x="811" y="84" class="wf-note">Promote reusable SI operators,</text>
+    <text x="811" y="99" class="wf-note">patches &amp; skills back to base</text>
+
+    <!-- Diagnostic retry dashed loop 03 -> 02 -->
+    <path d="M 578 112 L 578 134 L 344 134 L 344 114" class="wf-dash" marker-end="url(#arr-en)"/>
+    <text x="461" y="128" class="wf-small">Probe failure → auto-repair patch</text>
+
+    <!-- Compounding flywheel dashed loop 04 -> 01 -->
+    <path d="M 811 112 L 811 154 L 110 154 L 110 114" class="wf-dash" marker-end="url(#arr-en)"/>
+    <text x="461" y="168" class="wf-small">Every new asset thickens L1 operator pool, L2 solver &amp; skill library</text>
+
+    <!-- Divider -->
+    <line x1="12" y1="194" x2="908" y2="194" class="wf-rule"/>
+
+    <!-- Row 2: L1-L5 Decoupled Stack & 3 Cross-Domain Interfaces -->
+    <text x="12" y="218" class="wf-kicker">FIVE-LAYER DECOUPLED STACK (L1 → L5) &amp; THREE UNIFIED INTERFACES</text>
+
+    <rect x="12"  y="234" width="166" height="62" rx="3" class="wf-box"/>
+    <text x="95"  y="258" class="wf-step">L1 · SI Operators</text>
+    <text x="95"  y="278" class="wf-note">Contact · rheology · heat</text>
+
+    <line x1="178" y1="265" x2="196" y2="265" class="wf-arrow" marker-end="url(#arr-en)"/>
+
+    <rect x="198" y="234" width="166" height="62" rx="3" class="wf-box"/>
+    <text x="281" y="258" class="wf-step">L2 · Solvers</text>
+    <text x="281" y="278" class="wf-note">1 DOF = 1 integrator</text>
+
+    <line x1="364" y1="265" x2="382" y2="265" class="wf-arrow" marker-end="url(#arr-en)"/>
+
+    <rect x="384" y="234" width="166" height="62" rx="3" class="wf-box"/>
+    <text x="467" y="258" class="wf-step">L3 · Geometry</text>
+    <text x="467" y="278" class="wf-note">Collider vs. visual mesh</text>
+
+    <line x1="550" y1="265" x2="568" y2="265" class="wf-arrow" marker-end="url(#arr-en)"/>
+
+    <rect x="570" y="234" width="166" height="62" rx="3" class="wf-box"/>
+    <text x="653" y="258" class="wf-step">L4 · Rendering</text>
+    <text x="653" y="278" class="wf-note">Read-only RTX snapshot</text>
+
+    <line x1="736" y1="265" x2="754" y2="265" class="wf-arrow" marker-end="url(#arr-en)"/>
+
+    <rect x="756" y="234" width="152" height="62" rx="3" class="wf-box wf-box-strong"/>
+    <text x="832" y="258" class="wf-step">L5 · Asset Pack</text>
+    <text x="832" y="278" class="wf-note">OpenUSD + SI card</text>
+
+    <!-- Cross-domain interfaces strip -->
+    <rect x="12"  y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
+    <text x="155" y="334" class="wf-note">Contact Interface · impulse &amp; torque</text>
+
+    <rect x="317" y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
+    <text x="460" y="334" class="wf-note">Spatial Field Query · temp / wind / flow</text>
+
+    <rect x="622" y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
+    <text x="765" y="334" class="wf-note">State Events · ignition / tear / fracture</text>
+  </svg>
+  <figcaption>
+    <strong class="cap-title">How Create Anything scales physical coverage.</strong>
+    When native Newton solvers cannot model a real phenomenon, the Agent patches L1 SI operators and L2 coupling directly, validates physics probes before pixels, and promotes verified primitives back into the shared base.
+  </figcaption>
+</figure>
+</div>
+    <div class="t-zh" hidden>
+<figure class="arch-figure">
+  <svg class="wf-svg" viewBox="0 0 920 356" role="img" aria-label="Create Anything 架构：Agent 四阶段闭环与 L1-L5 五层解耦底座">
+    <defs>
+      <marker id="arr-zh" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <text x="12" y="22" class="wf-kicker">AGENT 闭环流水线 · 边造资产、边补强底层物理底座</text>
+
+    <rect x="12" y="38" width="196" height="74" rx="3" class="wf-box"/>
+    <text x="110" y="64" class="wf-step">01 · 检索复用优先</text>
+    <text x="110" y="84" class="wf-note">优先托管 Newton 等原生能力</text>
+    <text x="110" y="99" class="wf-note">与已有 SI 算子、技能库</text>
+
+    <line x1="208" y1="75" x2="244" y2="75" class="wf-arrow" marker-end="url(#arr-zh)"/>
+
+    <rect x="246" y="38" width="196" height="74" rx="3" class="wf-box"/>
+    <text x="344" y="64" class="wf-step">02 · L1/L2 底层打补丁</text>
+    <text x="344" y="84" class="wf-note">原生引擎无法支撑处</text>
+    <text x="344" y="99" class="wf-note">直接写 SI 算子与求解耦合</text>
+
+    <line x1="442" y1="75" x2="478" y2="75" class="wf-arrow" marker-end="url(#arr-zh)"/>
+
+    <rect x="480" y="38" width="196" height="74" rx="3" class="wf-box"/>
+    <text x="578" y="64" class="wf-step">03 · 物理优先双门禁</text>
+    <text x="578" y="84" class="wf-note">物理探针验收先于视觉渲染</text>
+    <text x="578" y="99" class="wf-note">干净环境独立加载 OpenUSD</text>
+
+    <line x1="676" y1="75" x2="712" y2="75" class="wf-arrow" marker-end="url(#arr-zh)"/>
+
+    <rect x="714" y="38" width="194" height="74" rx="3" class="wf-box wf-box-strong"/>
+    <text x="811" y="64" class="wf-step">04 · 沉淀反哺进化</text>
+    <text x="811" y="84" class="wf-note">抽离通用算子、Solver 补丁</text>
+    <text x="811" y="99" class="wf-note">与失效边界回流公共技能库</text>
+
+    <path d="M 578 112 L 578 134 L 344 134 L 344 114" class="wf-dash" marker-end="url(#arr-zh)"/>
+    <text x="461" y="129" class="wf-small">探针未通过 → 诊断日志驱动自动修补丁</text>
+
+    <path d="M 811 112 L 811 154 L 110 154 L 110 114" class="wf-dash" marker-end="url(#arr-zh)"/>
+    <text x="461" y="168" class="wf-small">每造一件新资产，算子池、Solver 与技能库同步变厚</text>
+
+    <line x1="12" y1="194" x2="908" y2="194" class="wf-rule"/>
+
+    <text x="12" y="218" class="wf-kicker">纵向五层严格解耦（L1 → L5）× 横向三套统一协作接口</text>
+
+    <rect x="12"  y="234" width="166" height="62" rx="3" class="wf-box"/>
+    <text x="95"  y="258" class="wf-step">L1 · 物理算子</text>
+    <text x="95"  y="278" class="wf-note">SI 接触 · 流变 · 传热</text>
+
+    <line x1="178" y1="265" x2="196" y2="265" class="wf-arrow" marker-end="url(#arr-zh)"/>
+
+    <rect x="198" y="234" width="166" height="62" rx="3" class="wf-box"/>
+    <text x="281" y="258" class="wf-step">L2 · 求解与耦合</text>
+    <text x="281" y="278" class="wf-note">单自由度单积分器</text>
+
+    <line x1="364" y1="265" x2="382" y2="265" class="wf-arrow" marker-end="url(#arr-zh)"/>
+
+    <rect x="384" y="234" width="166" height="62" rx="3" class="wf-box"/>
+    <text x="467" y="258" class="wf-step">L3 · 几何与接触</text>
+    <text x="467" y="278" class="wf-note">碰撞包络与表面分离</text>
+
+    <line x1="550" y1="265" x2="568" y2="265" class="wf-arrow" marker-end="url(#arr-zh)"/>
+
+    <rect x="570" y="234" width="166" height="62" rx="3" class="wf-box"/>
+    <text x="653" y="258" class="wf-step">L4 · 材质与呈现</text>
+    <text x="653" y="278" class="wf-note">单向读快照 RTX 渲染</text>
+
+    <line x1="736" y1="265" x2="754" y2="265" class="wf-arrow" marker-end="url(#arr-zh)"/>
+
+    <rect x="756" y="234" width="152" height="62" rx="3" class="wf-box wf-box-strong"/>
+    <text x="832" y="258" class="wf-step">L5 · 标准资产包</text>
+    <text x="832" y="278" class="wf-note">OpenUSD + SI 物性卡</text>
+
+    <rect x="12"  y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
+    <text x="155" y="334" class="wf-note">接触接口 · 距离 / 双向冲量与力矩</text>
+
+    <rect x="317" y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
+    <text x="460" y="334" class="wf-note">空间场接口 · 温度 / 风速 / 流场查询</text>
+
+    <rect x="622" y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
+    <text x="765" y="334" class="wf-note">事件接口 · 点火 / 起裂 / 断裂 / 相变</text>
+  </svg>
+  <figcaption>
+    <strong class="cap-title">Create Anything 边造物、边进化的物理底座。</strong>
+    面对原生引擎无法支撑的复杂物理机理，Agent 直接下探 L1/L2 打补丁，经物理探针与干净环境双门禁验收后，将通用算子与求解范式反哺回公共技能库。
+  </figcaption>
+</figure>
+</div>
+  </div>
+  <figure class="demo-item" data-mod="ca" id="CA02">
+    <div class="demo-head">
+      <h3><span class="code">CA02</span>
+        <span class="t-en">Cross-Domain Multiphysics Coupling (2×2)</span>
+        <span class="t-zh" hidden>跨域多物理双向耦合（四宫格）</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Multiphysics · 12.0s · 1.09 MB</span>
+        <span class="t-zh" hidden>多物理 · 12.0s · 1.09 MB</span>
+        · <a href="demos/CA02_multiphysics_coupling_grid.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/CA02_multiphysics_coupling_grid.jpg">
+      <source src="demos/CA02_multiphysics_coupling_grid.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Cross-Domain Multiphysics Coupling (2×2).</strong> Thermal conduction, tensile fracture, fluid-membrane momentum transfer, and flame scorching coupled through unified contact, field, and event interfaces.</span>
+      <span class="t-zh" hidden><strong class="cap-title">跨域多物理双向耦合（四宫格）。</strong>传热煎制、热应力玻璃破裂、水团冲击防水膜与烛焰焦化亚麻——全部经由接触、空间场、事件三套统一接口双向求解。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="ca" id="CA03">
+    <div class="demo-head">
+      <h3><span class="code">CA03</span>
+        <span class="t-en">Garment Folding &amp; Tearable Packaging (2×2)</span>
+        <span class="t-zh" hidden>衣物折叠与可撕裂包装袋（四宫格）</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Multiphysics · 13.4s · 1.79 MB</span>
+        <span class="t-zh" hidden>多物理 · 13.4s · 1.79 MB</span>
+        · <a href="demos/CA03_fabrics_and_packaging_grid.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/CA03_fabrics_and_packaging_grid.jpg">
+      <source src="demos/CA03_fabrics_and_packaging_grid.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Garment Folding &amp; Tearable Packaging (2×2).</strong> Dual-arm folding on woven shirt and denim alongside dynamic crack propagation, internal pressure release, and granular pouring from sealed pouches.</span>
+      <span class="t-zh" hidden><strong class="cap-title">衣物折叠与可撕裂包装袋（四宫格）。</strong>双臂折叠格纹衬衫与牛仔夹克，对照密封薯片袋/箔膜袋的缺口起裂、表压卸压与内容物倾倒。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="ca" id="CA04">
+    <div class="demo-head">
+      <h3><span class="code">CA04</span>
+        <span class="t-en">Ropes, Ribbon Cables &amp; Volumetric Soft Bodies (2×2)</span>
+        <span class="t-zh" hidden>绳缆扭转打结与三维体积软体（四宫格）</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Multiphysics · 12.0s · 1.59 MB</span>
+        <span class="t-zh" hidden>多物理 · 12.0s · 1.59 MB</span>
+        · <a href="demos/CA04_cables_and_soft_bodies_grid.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/CA04_cables_and_soft_bodies_grid.jpg">
+      <source src="demos/CA04_cables_and_soft_bodies_grid.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Ropes, Ribbon Cables &amp; Volumetric Soft Bodies (2×2).</strong> 1D cable topology (dual-arm half knot and 270° FFC ribbon twist) paired with 3D elastic unmolding and MPM plastic indentation.</span>
+      <span class="t-zh" hidden><strong class="cap-title">绳缆扭转打结与三维体积软体（四宫格）。</strong>涵盖一维绳缆双臂打结与 270° 排线扭转，以及三维布丁弹性脱模与 MPM 陶土塑性捏压留痕。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="ca" id="CA05">
+    <div class="demo-head">
+      <h3><span class="code">CA05</span>
+        <span class="t-en">Non-Newtonian Fluids &amp; Granular Phase Change (2×2)</span>
+        <span class="t-zh" hidden>非牛顿流变液体与颗粒相变分选（四宫格）</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Multiphysics · 12.0s · 1.72 MB</span>
+        <span class="t-zh" hidden>多物理 · 12.0s · 1.72 MB</span>
+        · <a href="demos/CA05_liquids_and_particles_grid.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/CA05_liquids_and_particles_grid.jpg">
+      <source src="demos/CA05_liquids_and_particles_grid.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Non-Newtonian Fluids &amp; Granular Phase Change (2×2).</strong> Yield-stress spread vs. shape retention, miscible stirring, heat-driven popcorn expansion, and robotic magnetic separation of iron filings from quartz sand.</span>
+      <span class="t-zh" hidden><strong class="cap-title">非牛顿流变液体与颗粒相变分选（四宫格）。</strong>对比番茄酱摊开与牙膏保形的屈服流变、牛奶咖啡搅拌扩散、玉米粒受热爆开，以及机械臂磁棒从石英砂中分选铁屑。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="ca" id="CA06">
+    <div class="demo-head">
+      <h3><span class="code">CA06</span>
+        <span class="t-en">Precision Fasteners, Magnetics &amp; Brittle Fracture (2×2)</span>
+        <span class="t-zh" hidden>精密插拔螺纹、涡流磁阻尼与脆性破碎（四宫格）</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Multiphysics · 12.0s · 1.5 MB</span>
+        <span class="t-zh" hidden>多物理 · 12.0s · 1.5 MB</span>
+        · <a href="demos/CA06_precision_magnetics_fracture_grid.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/CA06_precision_magnetics_fracture_grid.jpg">
+      <source src="demos/CA06_precision_magnetics_fracture_grid.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Precision Fasteners, Magnetics &amp; Brittle Fracture (2×2).</strong> Non-convex plug leaf-spring retention, 2.5 mm pitch bolt threading, copper-sleeve eddy-current damping, and drop-height glass fracture into 32 shards.</span>
+      <span class="t-zh" hidden><strong class="cap-title">精密插拔螺纹、涡流磁阻尼与脆性破碎（四宫格）。</strong>三脚插头簧片保持与拔出、M20 螺栓 2.5mm 螺距旋拧、铜套涡流阻尼磁悬浮，以及玻璃瓶高/低落差撞击破碎对照。</span>
+    </figcaption>
+  </figure>
+</section>
+<section class="group">
+  <h2><span class="t-en">Real-to-Sim</span><span class="t-zh" hidden>虚实对齐</span></h2>
+
+  
+  <figure class="demo-item" data-mod="r2s" id="D01">
+    <div class="demo-head">
+      <h3><span class="code">D01</span>
+        <span class="t-en">Real vs. Sim · Dual-Arm Bolt Sorting</span>
+        <span class="t-zh" hidden>真机 vs 仿真 · 双臂螺栓分拣同屏对照</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Real-to-Sim · 30.1s · 3.41 MB</span>
+        <span class="t-zh" hidden>虚实对照 · 30.1s · 3.41 MB</span>
+        · <a href="demos/D01_real_to_sim_twin.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D01_real_to_sim_twin.jpg">
+      <source src="demos/D01_real_to_sim_twin.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Real vs. Sim · Dual-Arm Bolt Sorting.</strong> Side-by-side real robot and digital twin executing the same dual-arm bolt-sorting task — geometry, timing, and appearance stay visually indistinguishable.</span>
+      <span class="t-zh" hidden><strong class="cap-title">真机 vs 仿真 · 双臂螺栓分拣同屏对照。</strong>真机与仿真左右同屏执行同一双臂螺栓分拣任务，几何、动作时序与视觉画面几乎无法分辨哪边是真机、哪边是仿真。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="r2s" id="D02">
+    <div class="demo-head">
+      <h3><span class="code">D02</span>
+        <span class="t-en">Rope, Wire, Silicone Tube &amp; Spring Cord Calibration</span>
+        <span class="t-zh" hidden>绳索、铜线、硅胶管与弹簧线物理标定</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Physics Calibration · 22.7s · 1.93 MB</span>
+        <span class="t-zh" hidden>物理标定 · 22.7s · 1.93 MB</span>
+        · <a href="demos/D02_deformable_physics_calibration.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D02_deformable_physics_calibration.jpg">
+      <source src="demos/D02_deformable_physics_calibration.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Rope, Wire, Silicone Tube &amp; Spring Cord Calibration.</strong> Measured vs. simulated bending, coiling, recoil, and knotting across rope, copper wire, silicone tubing, and coiled spring cords in SI units.</span>
+      <span class="t-zh" hidden><strong class="cap-title">绳索、铜线、硅胶管与弹簧线物理标定。</strong>绳索、退火铜线、硅胶管与螺旋弹簧线在国际单位制下的弯折、盘卷、回弹与打结物理参数标定。</span>
+    </figcaption>
+  </figure>
+</section>
+<section class="group">
+  <h2><span class="t-en">Charts &amp; Metrics</span><span class="t-zh" hidden>核心数据图</span></h2>
+
+  
+  <figure class="demo-item" data-mod="chart" id="C01">
+    <div class="demo-head">
+      <h3><span class="code">C01</span>
+        <span class="t-en">Progressive Sim-to-Real Calibration · Gap 95% → 8.7% (12/12)</span>
+        <span class="t-zh" hidden>虚实对齐逐步标定曲线 · Sim-to-Real 差距 95% → 8.7%（标定后 12/12）</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Chart · 2000×1125 · 1.39 MB</span>
+        <span class="t-zh" hidden>数据图 · 2000×1125 · 1.39 MB</span>
+        · <a href="charts/C01_sim2real_calibration_gap.png" target="_blank" rel="noopener">PNG</a>
+      </span>
+    </div>
+    <a class="media-link" href="charts/C01_sim2real_calibration_gap.png" target="_blank" rel="noopener">
+      <img class="chart-img" src="charts/C01_sim2real_calibration_gap.png" alt="Progressive Sim-to-Real Calibration · Gap 95% → 8.7% (12/12)" loading="lazy">
+    </a>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Progressive Sim-to-Real Calibration · Gap 95% → 8.7% (12/12).</strong> Six layers of physical mismatch calibrated step by step — shrinking the Sim-to-Real gap from 95% down to 8.7% and reaching 12/12 real-world trials after final calibration.</span>
+      <span class="t-zh" hidden><strong class="cap-title">虚实对齐逐步标定曲线 · Sim-to-Real 差距 95% → 8.7%（标定后 12/12）。</strong>逐层定位并标定几何、相机、执行器、接触、反光与温漂 6 类物理误差，将虚实差距从 95% 压至 8.7%，最终标定后真机连续 12/12 成功。</span>
+    </figcaption>
+  </figure>
+</section>
+<section class="group">
+  <h2><span class="t-en">Skill Learning &amp; Recovery</span><span class="t-zh" hidden>技能学习与抗扰动</span></h2>
+
+  
+  <figure class="demo-item" data-mod="sim" id="D03">
+    <div class="demo-head">
+      <h3><span class="code">D03</span>
+        <span class="t-en">Parallel RL · 0% to 97% in 20 Min (Single RTX 4090)</span>
+        <span class="t-zh" hidden>单卡 4090 并行仿真 · 20 分钟从零学会（0% → 97%）</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Simulation · 30.4s · 2.9 MB</span>
+        <span class="t-zh" hidden>仿真 · 30.4s · 2.9 MB</span>
+        · <a href="demos/D03_parallel_rl_training_20min.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D03_parallel_rl_training_20min.jpg">
+      <source src="demos/D03_parallel_rl_training_20min.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Parallel RL · 0% to 97% in 20 Min (Single RTX 4090).</strong> From random motion at minute 0 to 97% spatial generalization in 20 minutes on a single RTX 4090, zooming out to parallel environments training simultaneously.</span>
+      <span class="t-zh" hidden><strong class="cap-title">单卡 4090 并行仿真 · 20 分钟从零学会（0% → 97%）。</strong>单张 RTX 4090 从零起步 20 分钟练到 97% 空间泛化成功率，末段镜头拉远展示上百个并行仿真环境同时试错。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="sim" id="D04">
+    <div class="demo-head">
+      <h3><span class="code">D04</span>
+        <span class="t-en">Multi-Step Skill Chaining &amp; Disturbance Recovery</span>
+        <span class="t-zh" hidden>多步技能串联与外力扰动自主恢复（开抽屉、抓放棋子）</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Simulation · 30.9s · 1.09 MB</span>
+        <span class="t-zh" hidden>仿真 · 30.9s · 1.09 MB</span>
+        · <a href="demos/D04_skill_chaining_disturbance_recovery.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D04_skill_chaining_disturbance_recovery.jpg">
+      <source src="demos/D04_skill_chaining_disturbance_recovery.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Multi-Step Skill Chaining &amp; Disturbance Recovery.</strong> Multi-step drawer opening and chess-piece placement: when the arm is pulled 20 cm off course or the piece is displaced mid-grasp, the policy re-localizes and recovers.</span>
+      <span class="t-zh" hidden><strong class="cap-title">多步技能串联与外力扰动自主恢复（开抽屉、抓放棋子）。</strong>开抽屉与抓放棋子的多步串联：中途机械臂被外力拉偏 20 厘米、棋子被推走或掉落时，系统立刻重新定位并抓回完成。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="sim" id="D17">
+    <div class="demo-head">
+      <h3><span class="code">D17</span>
+        <span class="t-en">8 Photorealistic Household &amp; Tool Tasks (Two 2×2 Grids)</span>
+        <span class="t-zh" hidden>8 项写实生活与工具任务（双组四宫格顺序连播）</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Simulation · 16.1s · 1.54 MB</span>
+        <span class="t-zh" hidden>仿真 · 16.1s · 1.54 MB</span>
+        · <a href="demos/D17_photorealistic_multi_embodiment_tasks.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D17_photorealistic_multi_embodiment_tasks.jpg">
+      <source src="demos/D17_photorealistic_multi_embodiment_tasks.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">8 Photorealistic Household &amp; Tool Tasks (Two 2×2 Grids).</strong> Two consecutive 2×2 grids across dual-arm, single-arm, and humanoid embodiments: tool sorting, laptop &amp; headphone storage, toast making, liquid pouring, followed by humanoid tray placement, bowl stacking, and drawer organization.</span>
+      <span class="t-zh" hidden><strong class="cap-title">8 项写实生活与工具任务（双组四宫格顺序连播）。</strong>两组四宫格顺序连播，覆盖双臂、单臂与人形机器人本体：前组为工具分类收纳、笔记本与耳机收纳、制作吐司、液体倾倒；后组为人形成托盘摆放、密集桌面碗堆叠、开抽屉整理与碗入抽屉。</span>
+    </figcaption>
+  </figure>
+</section>
+<section class="group">
+  <h2><span class="t-en">Dexterous Skills</span><span class="t-zh" hidden>灵巧技能</span></h2>
+
+  
+  <figure class="demo-item" data-mod="sim" id="D05">
+    <div class="demo-head">
+      <h3><span class="code">D05</span>
+        <span class="t-en">5 Dexterous Tasks · Cup Nesting, Pipetting &amp; Bulb Threading</span>
+        <span class="t-zh" hidden>5 项灵巧任务 · 叠杯、移液与手内旋拧灯泡</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Simulation · 32.0s · 3.79 MB</span>
+        <span class="t-zh" hidden>仿真 · 32.0s · 3.79 MB</span>
+        · <a href="demos/D05_automated_5_dexterous_skills.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D05_automated_5_dexterous_skills.jpg">
+      <source src="demos/D05_automated_5_dexterous_skills.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">5 Dexterous Tasks · Cup Nesting, Pipetting &amp; Bulb Threading.</strong> Five dexterous experts synthesized automatically from natural-language and reference inputs — cup nesting, unseen 8 oz cups, pipetting, and in-hand bulb threading.</span>
+      <span class="t-zh" hidden><strong class="cap-title">5 项灵巧任务 · 叠杯、移液与手内旋拧灯泡。</strong>仅靠自然语言与少量参考输入全自动生成的 5 项灵巧 RL 专家，涵盖叠杯、未见 8oz 纸杯、移液枪操作与手内旋拧灯泡。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="sim" id="D06">
+    <div class="demo-head">
+      <h3><span class="code">D06</span>
+        <span class="t-en">6 Dexterous Tasks · Chopsticks, Carabiner, LEGO, Battery, Bottle &amp; Caliper</span>
+        <span class="t-zh" hidden>6 项灵巧任务 · 筷子、登山扣、乐高、换电池、拧瓶盖与卡尺</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Simulation · 35.1s · 3.76 MB</span>
+        <span class="t-zh" hidden>仿真 · 35.1s · 3.76 MB</span>
+        · <a href="demos/D06_six_dexterous_manipulation_tasks.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D06_six_dexterous_manipulation_tasks.jpg">
+      <source src="demos/D06_six_dexterous_manipulation_tasks.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">6 Dexterous Tasks · Chopsticks, Carabiner, LEGO, Battery, Bottle &amp; Caliper.</strong> Six contact-rich multi-finger tasks in one continuous reel: chopsticks, carabiner clipping, LEGO assembly, battery swap, bottle unscrewing, and vernier caliper measurement.</span>
+      <span class="t-zh" hidden><strong class="cap-title">6 项灵巧任务 · 筷子、登山扣、乐高、换电池、拧瓶盖与卡尺。</strong>多指灵巧手连续完成 6 项高频接触精细任务：夹筷子、扣登山扣、拼乐高、换电池、拧瓶盖与游标卡尺测量。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="sim" id="D07">
+    <div class="demo-head">
+      <h3><span class="code">D07</span>
+        <span class="t-en">Chopsticks, Caliper, 4 Unseen Batteries &amp; 4 Bottles</span>
+        <span class="t-zh" hidden>筷子、卡尺、4 种未见电池与 4 种瓶盖拧开</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Simulation · 35.5s · 3.67 MB</span>
+        <span class="t-zh" hidden>仿真 · 35.5s · 3.67 MB</span>
+        · <a href="demos/D07_cross_object_skill_generalization.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D07_cross_object_skill_generalization.jpg">
+      <source src="demos/D07_cross_object_skill_generalization.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Chopsticks, Caliper, 4 Unseen Batteries &amp; 4 Bottles.</strong> Single learned skill family generalizing directly across four unseen batteries and four unseen bottles without task-specific scripting.</span>
+      <span class="t-zh" hidden><strong class="cap-title">筷子、卡尺、4 种未见电池与 4 种瓶盖拧开。</strong>同一套技能策略直接泛化至 4 种未见电池与 4 种未见瓶盖尺寸，无需针对单件物体重新写死规则。</span>
+    </figcaption>
+  </figure>
+</section>
+<section class="group">
+  <h2><span class="t-en">Real Hardware</span><span class="t-zh" hidden>真机实拍</span></h2>
+
+  
+  <figure class="demo-item" data-mod="real" id="D08">
+    <div class="demo-head">
+      <h3><span class="code">D08</span>
+        <span class="t-en">Real Dual-Arm Precision Manipulation (8x)</span>
+        <span class="t-zh" hidden>真机双臂高精度协同操作（8x）</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Real Hardware · 29.9s · 1.94 MB</span>
+        <span class="t-zh" hidden>真机 · 29.9s · 1.94 MB</span>
+        · <a href="demos/D08_real_bimanual_precision_8x.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D08_real_bimanual_precision_8x.jpg">
+      <source src="demos/D08_real_bimanual_precision_8x.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Real Dual-Arm Precision Manipulation (8x).</strong> Real dual-arm hardware executing continuous high-precision coordinated manipulation in a clean studio setup (8x speed).</span>
+      <span class="t-zh" hidden><strong class="cap-title">真机双臂高精度协同操作（8x）。</strong>真机双臂在洁净棚拍环境下连续执行高精度协同作业（8x 加速），动作干脆连贯。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="real" id="D09">
+    <div class="demo-head">
+      <h3><span class="code">D09</span>
+        <span class="t-en">Real Dual-Arm M6 Bolt Handover (3 Cycles)</span>
+        <span class="t-zh" hidden>真机双臂 M6 螺栓空中交接（连续 3 轮）</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Real Hardware · 28.0s · 3.57 MB</span>
+        <span class="t-zh" hidden>真机 · 28.0s · 3.57 MB</span>
+        · <a href="demos/D09_real_m6_bolt_handover.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D09_real_m6_bolt_handover.jpg">
+      <source src="demos/D09_real_m6_bolt_handover.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Real Dual-Arm M6 Bolt Handover (3 Cycles).</strong> Real dual-arm M6 bolt grasping, mid-air handover, and placement across three consecutive cycles after progressive Sim-to-Real calibration.</span>
+      <span class="t-zh" hidden><strong class="cap-title">真机双臂 M6 螺栓空中交接（连续 3 轮）。</strong>经过渐进物理标定后的真机双臂 M6 小螺栓抓取、空中交接与放置，连续 3 轮一次通过。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="real" id="D10">
+    <div class="demo-head">
+      <h3><span class="code">D10</span>
+        <span class="t-en">Real Arm · Power-Strip, Socket Insertion &amp; Marker Capping</span>
+        <span class="t-zh" hidden>真机单臂 · 排插插座插拔与白板笔合盖</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Real Hardware · 30.5s · 1.8 MB</span>
+        <span class="t-zh" hidden>真机 · 30.5s · 1.8 MB</span>
+        · <a href="demos/D10_real_insertion_and_marker_capping.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D10_real_insertion_and_marker_capping.jpg">
+      <source src="demos/D10_real_insertion_and_marker_capping.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Real Arm · Power-Strip, Socket Insertion &amp; Marker Capping.</strong> Real single-arm contact-rich insertion across power-strip and socket stations, followed by close-up marker capping.</span>
+      <span class="t-zh" hidden><strong class="cap-title">真机单臂 · 排插插座插拔与白板笔合盖。</strong>真机单臂在排插与插座双工位完成富接触精密插拔，紧接白板笔精准合盖特写。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="real" id="D11">
+    <div class="demo-head">
+      <h3><span class="code">D11</span>
+        <span class="t-en">Real Arm · 14-Streak Continuous Bolt Clearing</span>
+        <span class="t-zh" hidden>真机连续 14 轮金属螺栓分拣</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Real Hardware · 27.8s · 2.73 MB</span>
+        <span class="t-zh" hidden>真机 · 27.8s · 2.73 MB</span>
+        · <a href="demos/D11_real_continuous_endurance.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D11_real_continuous_endurance.jpg">
+      <source src="demos/D11_real_continuous_endurance.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Real Arm · 14-Streak Continuous Bolt Clearing.</strong> Top-down view of 14 consecutive real-world metal bolt-clearing runs, verifying stability under continuous operation and thermal drift.</span>
+      <span class="t-zh" hidden><strong class="cap-title">真机连续 14 轮金属螺栓分拣。</strong>俯视视角记录真机连续 14 轮不间断金属螺栓分拣，验证长时连续运行与热漂移下的稳定性。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="real" id="D12">
+    <div class="demo-head">
+      <h3><span class="code">D12</span>
+        <span class="t-en">Real Arm · Cluttered Bin Clearing (Overhead + Wrist View)</span>
+        <span class="t-zh" hidden>真机单臂 · 杂物箱逐件清空（全局 + 腕部双视角）</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Real Hardware · 30.0s · 3.84 MB</span>
+        <span class="t-zh" hidden>真机 · 30.0s · 3.84 MB</span>
+        · <a href="demos/D12_real_cluttered_bin_clearing.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D12_real_cluttered_bin_clearing.jpg">
+      <source src="demos/D12_real_cluttered_bin_clearing.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Real Arm · Cluttered Bin Clearing (Overhead + Wrist View).</strong> Overhead and wrist cameras capturing a real arm clearing a cluttered bin of mixed rigid and soft items down to an empty-bin check.</span>
+      <span class="t-zh" hidden><strong class="cap-title">真机单臂 · 杂物箱逐件清空（全局 + 腕部双视角）。</strong>全局与腕部双视角记录真机单臂逐件清空软硬混杂的杂物箱，直至空箱复检完成。</span>
+    </figcaption>
+  </figure>
+</section>
+<section class="group">
+  <h2><span class="t-en">Industrial Tasks</span><span class="t-zh" hidden>工业任务</span></h2>
+
+  
+  <figure class="demo-item" data-mod="sim" id="D13">
+    <div class="demo-head">
+      <h3><span class="code">D13</span>
+        <span class="t-en">Wire Harness, Silicone Cable, Red PE Bag &amp; Foam Wrap</span>
+        <span class="t-zh" hidden>端子线束、硅胶线、红色塑料膜袋与珍珠棉包裹</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Simulation · 26.3s · 1.64 MB</span>
+        <span class="t-zh" hidden>仿真 · 26.3s · 1.64 MB</span>
+        · <a href="demos/D13_industrial_cables_and_film.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D13_industrial_cables_and_film.jpg">
+      <source src="demos/D13_industrial_cables_and_film.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Wire Harness, Silicone Cable, Red PE Bag &amp; Foam Wrap.</strong> Industrial non-rigid manipulation across braided lug wire harnesses, high-voltage silicone cables, red PE ziplock bags, and EPE pearl-cotton wrapping.</span>
+      <span class="t-zh" hidden><strong class="cap-title">端子线束、硅胶线、红色塑料膜袋与珍珠棉包裹。</strong>覆盖产线最难处理的 4 类非刚性物料：汽车端子线束、高压硅胶线、红色 PE 自封袋与珍珠棉包裹。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="sim" id="D14">
+    <div class="demo-head">
+      <h3><span class="code">D14</span>
+        <span class="t-en">10-Category Bin Clearing &amp; Kitting</span>
+        <span class="t-zh" hidden>10 类物料料箱分拣与整箱清空</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Simulation · 30.7s · 5.33 MB</span>
+        <span class="t-zh" hidden>仿真 · 30.7s · 5.33 MB</span>
+        · <a href="demos/D14_industrial_bin_clearing.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D14_industrial_bin_clearing.jpg">
+      <source src="demos/D14_industrial_bin_clearing.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">10-Category Bin Clearing &amp; Kitting.</strong> Full-bin clearing and kitting across ten distinct industrial and household item categories in pure simulation.</span>
+      <span class="t-zh" hidden><strong class="cap-title">10 类物料料箱分拣与整箱清空。</strong>纯仿真环境下对 10 类不同工业与日用物料进行大规模整箱清空与分拣配料。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="sim" id="D15">
+    <div class="demo-head">
+      <h3><span class="code">D15</span>
+        <span class="t-en">Dynamic Tossing &amp; Sorting · Randomized Mass &amp; Moving Tray (1x)</span>
+        <span class="t-zh" hidden>动态抛投分拣 · 随机质量与移动料盘（1x 原速）</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Simulation · 15.6s · 1.42 MB</span>
+        <span class="t-zh" hidden>仿真 · 15.6s · 1.42 MB</span>
+        · <a href="demos/D15_dynamic_tossing_sorting_1x.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D15_dynamic_tossing_sorting_1x.jpg">
+      <source src="demos/D15_dynamic_tossing_sorting_1x.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Dynamic Tossing &amp; Sorting · Randomized Mass &amp; Moving Tray (1x).</strong> Real-time (1x) dynamic tossing into target bins under randomized object mass (0.71–1.30x) and a continuously moving tray.</span>
+      <span class="t-zh" hidden><strong class="cap-title">动态抛投分拣 · 随机质量与移动料盘（1x 原速）。</strong>1x 原速动态抛投分拣：物料质量在 0.71–1.30 倍随机变化、料盘持续移动的情况下，仍能准确抛入对应目标箱。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="sim" id="D16">
+    <div class="demo-head">
+      <h3><span class="code">D16</span>
+        <span class="t-en">Precision Nut Threading onto Bolt</span>
+        <span class="t-zh" hidden>单臂精密拧金属螺母上螺栓</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Simulation · 20.8s · 2.08 MB</span>
+        <span class="t-zh" hidden>仿真 · 20.8s · 2.08 MB</span>
+        · <a href="demos/D16_precision_nut_threading.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D16_precision_nut_threading.jpg">
+      <source src="demos/D16_precision_nut_threading.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en"><strong class="cap-title">Precision Nut Threading onto Bolt.</strong> Contact-rich threaded fastening: aligning, engaging, and threading a metal nut smoothly onto an upright bolt.</span>
+      <span class="t-zh" hidden><strong class="cap-title">单臂精密拧金属螺母上螺栓。</strong>富接触精密螺纹装配：机械臂精准对准、咬合并将金属螺母平稳旋拧到竖直螺栓上。</span>
+    </figcaption>
+  </figure>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  let lang = 'en';
+  const langBtn = document.getElementById('lang-btn');
+  function setLang(l) {
+    lang = l;
+    document.querySelectorAll('.t-en').forEach(el => el.hidden = (l !== 'en'));
+    document.querySelectorAll('.t-zh').forEach(el => el.hidden = (l !== 'zh'));
+    document.documentElement.lang = (l === 'zh') ? 'zh-CN' : 'en';
+    langBtn.textContent = (l === 'en') ? '中文' : 'EN';
+  }
+  langBtn.addEventListener('click', () => setLang(lang === 'en' ? 'zh' : 'en'));
+
+  const themeBtn = document.getElementById('theme-btn');
+  themeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    const next = (cur === 'dark') ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    themeBtn.textContent = (next === 'dark') ? 'Light' : 'Dark';
+  });
+
+  document.querySelectorAll('.filters button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.demo-item, .arch-wrap').forEach(item => {
+        item.classList.toggle('hidden-item', f !== 'all' && item.dataset.mod !== f);
+      });
+      document.querySelectorAll('.group').forEach(sec => {
+        const vis = sec.querySelectorAll('.demo-item:not(.hidden-item)').length;
+        sec.classList.toggle('hidden-item', vis === 0);
+      });
+    });
+  });
+
+  // Poke & Wiggle style: muted auto-play when in viewport, pause off-screen
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        const v = en.target;
+        if (en.isIntersecting) {
+          v.play().catch(() => {});
+        } else {
+          try { v.pause(); } catch(_) {}
+        }
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll('video[data-play-in-view]').forEach(v => io.observe(v));
+  }
+})();
+</script>
+</body>
+</html>
