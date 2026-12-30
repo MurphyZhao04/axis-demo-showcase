@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="AXIS Robotics demo gallery featuring material simulations, robot training and real-world tasks.">
-<meta property="og:title" content="AXIS Robotics · Demo Showcase">
-<meta property="og:description" content="Create Anything multiphysics, Real-to-Sim alignment, dexterous skills, and real-world robotic manipulation.">
+<meta property="og:title" content="AXIS Robotics · Demo Gallery">
+<meta property="og:description" content="Watch robots sort parts, use tools and assemble components in simulation and on real hardware.">
 <meta property="og:image" content="https://murphyzhao04.github.io/axis-demo-showcase/posters/CA01_create_anything_teaser.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%233cb9b3'/%3E%3C/svg%3E">
 <title>AXIS Robotics · Demo Gallery</title>
@@ -152,11 +152,11 @@ figcaption {
   <div class="nav-right">
     <div class="filters" role="tablist">
       <button type="button" class="active" data-filter="all"><span class="t-en">All (24)</span><span class="t-zh" hidden>全部 (24)</span></button>
-      <button type="button" data-filter="ca"><span class="t-en">Create Anything (6)</span><span class="t-zh" hidden>物理仿真 (6)</span></button>
-      <button type="button" data-filter="r2s"><span class="t-en">Real-to-Sim (2)</span><span class="t-zh" hidden>虚实对齐 (2)</span></button>
-      <button type="button" data-filter="real"><span class="t-en">Real (5)</span><span class="t-zh" hidden>真机实拍 (5)</span></button>
-      <button type="button" data-filter="sim"><span class="t-en">Skills &amp; Tasks (10)</span><span class="t-zh" hidden>仿真任务 (10)</span></button>
-      <button type="button" data-filter="chart"><span class="t-en">Charts (1)</span><span class="t-zh" hidden>图表 (1)</span></button>
+      <button type="button" data-filter="ca"><span class="t-en">Materials (6)</span><span class="t-zh" hidden>材料仿真 (6)</span></button>
+      <button type="button" data-filter="r2s"><span class="t-en">Calibration (2)</span><span class="t-zh" hidden>仿真校准 (2)</span></button>
+      <button type="button" data-filter="real"><span class="t-en">Real robots (5)</span><span class="t-zh" hidden>真机实拍 (5)</span></button>
+      <button type="button" data-filter="sim"><span class="t-en">Simulated tasks (10)</span><span class="t-zh" hidden>仿真任务 (10)</span></button>
+      <button type="button" data-filter="chart"><span class="t-en">Success rates (1)</span><span class="t-zh" hidden>成功率 (1)</span></button>
     </div>
     <div class="ctrl-group">
       <button type="button" id="theme-btn" class="ctrl-btn">Light</button>
@@ -179,7 +179,7 @@ figcaption {
 <main>
 
 <section class="group">
-  <h2><span class="t-en">Create Anything · Multiphysics</span><span class="t-zh" hidden>Create Anything · 材料与物体仿真</span></h2>
+  <h2><span class="t-en">Simulating how materials bend, tear, flow and break</span><span class="t-zh" hidden>模拟材料的弯曲、撕裂、流动与破碎</span></h2>
   <p class="group-lead">
     <span class="t-en">These simulations show how fabric folds, packaging tears, liquids flow and glass breaks.</span>
     <span class="t-zh" hidden>这组仿真展示布料如何折叠、包装袋如何撕开、液体如何流动，以及玻璃如何破裂。</span>
@@ -187,12 +187,12 @@ figcaption {
   
   <figure class="demo-item hero-item" data-mod="ca" id="CA01">
     <div class="demo-head">
-      <h3><span class="code">CA01</span>
+      <h3>
         <span class="t-en">Eight simulations, from opening a bag to tying a knot</span>
         <span class="t-zh" hidden>从撕开包装到给绳子打结的八个仿真实验</span>
       </h3>
       <span class="meta">
-        <span class="t-en">Multiphysics · 30.1s · 5.13 MB</span>
+        <span class="t-en">Material simulation · 30.1s · 5.13 MB</span>
         <span class="t-zh" hidden>物理仿真 · 30.1s · 5.13 MB</span>
         · <a href="demos/CA01_create_anything_teaser.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
@@ -208,7 +208,7 @@ figcaption {
   <div class="arch-wrap" data-mod="ca">
     <div class="t-en">
 <figure class="arch-figure">
-  <svg class="wf-svg" viewBox="0 0 920 356" role="img" aria-label="Create Anything architecture: 4-stage Agent closed loop over L1-L5 decoupled stack">
+  <svg class="wf-svg" viewBox="0 0 920 356" role="img" aria-label="How Create Anything models and tests new material behavior">
     <defs>
       <marker id="arr-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
         <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -216,172 +216,172 @@ figcaption {
     </defs>
 
     <!-- Row 1: 4-Stage Agent Closed Loop -->
-    <text x="12" y="22" class="wf-kicker">AGENT CLOSED LOOP · BUILD ASSETS &amp; EVOLVE THE ENGINE</text>
+    <text x="12" y="22" class="wf-kicker">HOW CREATE ANYTHING ADDS NEW MATERIAL BEHAVIOR TO A SIMULATION</text>
 
     <rect x="12" y="38" width="196" height="74" rx="3" class="wf-box"/>
-    <text x="110" y="64" class="wf-step">01 · Retrieve &amp; Reuse</text>
-    <text x="110" y="84" class="wf-note">Native Newton / VBD / Style3D</text>
-    <text x="110" y="99" class="wf-note">&amp; existing SI operators first</text>
+    <text x="110" y="64" class="wf-step">01 · Check models</text>
+    <text x="110" y="84" class="wf-note">Can the engine already</text>
+    <text x="110" y="99" class="wf-note">simulate this behavior?</text>
 
     <line x1="208" y1="75" x2="244" y2="75" class="wf-arrow" marker-end="url(#arr-en)"/>
 
     <rect x="246" y="38" width="196" height="74" rx="3" class="wf-box"/>
-    <text x="344" y="64" class="wf-step">02 · Patch L1 / L2</text>
-    <text x="344" y="84" class="wf-note">Write SI kernels &amp; solver</text>
-    <text x="344" y="99" class="wf-note">coupling when native falls short</text>
+    <text x="344" y="64" class="wf-step">02 · Add missing physics</text>
+    <text x="344" y="84" class="wf-note">Write code for effects</text>
+    <text x="344" y="99" class="wf-note">such as a tear spreading</text>
 
     <line x1="442" y1="75" x2="478" y2="75" class="wf-arrow" marker-end="url(#arr-en)"/>
 
     <rect x="480" y="38" width="196" height="74" rx="3" class="wf-box"/>
-    <text x="578" y="64" class="wf-step">03 · Dual-Gate Check</text>
-    <text x="578" y="84" class="wf-note">Physics probes before visuals</text>
-    <text x="578" y="99" class="wf-note">Clean-env OpenUSD reload</text>
+    <text x="578" y="64" class="wf-step">03 · Test the model</text>
+    <text x="578" y="84" class="wf-note">Check the physical response</text>
+    <text x="578" y="99" class="wf-note">and reload the model</text>
 
     <line x1="676" y1="75" x2="712" y2="75" class="wf-arrow" marker-end="url(#arr-en)"/>
 
     <rect x="714" y="38" width="194" height="74" rx="3" class="wf-box wf-box-strong"/>
-    <text x="811" y="64" class="wf-step">04 · Distill &amp; Evolve</text>
-    <text x="811" y="84" class="wf-note">Promote reusable SI operators,</text>
-    <text x="811" y="99" class="wf-note">patches &amp; skills back to base</text>
+    <text x="811" y="64" class="wf-step">04 · Save for reuse</text>
+    <text x="811" y="84" class="wf-note">Store the tested code</text>
+    <text x="811" y="99" class="wf-note">and its known limits</text>
 
     <!-- Diagnostic retry dashed loop 03 -> 02 -->
     <path d="M 578 112 L 578 134 L 344 134 L 344 114" class="wf-dash" marker-end="url(#arr-en)"/>
-    <text x="461" y="128" class="wf-small">Probe failure → auto-repair patch</text>
+    <text x="461" y="128" class="wf-small">If a test fails, revise the code and try again</text>
 
     <!-- Compounding flywheel dashed loop 04 -> 01 -->
     <path d="M 811 112 L 811 154 L 110 154 L 110 114" class="wf-dash" marker-end="url(#arr-en)"/>
-    <text x="461" y="168" class="wf-small">Every new asset thickens L1 operator pool, L2 solver &amp; skill library</text>
+    <text x="461" y="168" class="wf-small">The next model can use code that has already passed these tests</text>
 
     <!-- Divider -->
     <line x1="12" y1="194" x2="908" y2="194" class="wf-rule"/>
 
     <!-- Row 2: L1-L5 Decoupled Stack & 3 Cross-Domain Interfaces -->
-    <text x="12" y="218" class="wf-kicker">FIVE-LAYER DECOUPLED STACK (L1 → L5) &amp; THREE UNIFIED INTERFACES</text>
+    <text x="12" y="218" class="wf-kicker">HOW THE SIMULATOR MODELS AN OBJECT</text>
 
     <rect x="12"  y="234" width="166" height="62" rx="3" class="wf-box"/>
-    <text x="95"  y="258" class="wf-step">L1 · SI Operators</text>
-    <text x="95"  y="278" class="wf-note">Contact · rheology · heat</text>
+    <text x="95"  y="258" class="wf-step">Physical effects</text>
+    <text x="95"  y="278" class="wf-note">Contact, flow and heat</text>
 
     <line x1="178" y1="265" x2="196" y2="265" class="wf-arrow" marker-end="url(#arr-en)"/>
 
     <rect x="198" y="234" width="166" height="62" rx="3" class="wf-box"/>
-    <text x="281" y="258" class="wf-step">L2 · Solvers</text>
-    <text x="281" y="278" class="wf-note">1 DOF = 1 integrator</text>
+    <text x="281" y="258" class="wf-step">Motion</text>
+    <text x="281" y="278" class="wf-note">Update each time step</text>
 
     <line x1="364" y1="265" x2="382" y2="265" class="wf-arrow" marker-end="url(#arr-en)"/>
 
     <rect x="384" y="234" width="166" height="62" rx="3" class="wf-box"/>
-    <text x="467" y="258" class="wf-step">L3 · Geometry</text>
-    <text x="467" y="278" class="wf-note">Collider vs. visual mesh</text>
+    <text x="467" y="258" class="wf-step">Shape</text>
+    <text x="467" y="278" class="wf-note">Set contact surfaces</text>
 
     <line x1="550" y1="265" x2="568" y2="265" class="wf-arrow" marker-end="url(#arr-en)"/>
 
     <rect x="570" y="234" width="166" height="62" rx="3" class="wf-box"/>
-    <text x="653" y="258" class="wf-step">L4 · Rendering</text>
-    <text x="653" y="278" class="wf-note">Read-only RTX snapshot</text>
+    <text x="653" y="258" class="wf-step">Appearance</text>
+    <text x="653" y="278" class="wf-note">Draw the object</text>
 
     <line x1="736" y1="265" x2="754" y2="265" class="wf-arrow" marker-end="url(#arr-en)"/>
 
     <rect x="756" y="234" width="152" height="62" rx="3" class="wf-box wf-box-strong"/>
-    <text x="832" y="258" class="wf-step">L5 · Asset Pack</text>
-    <text x="832" y="278" class="wf-note">OpenUSD + SI card</text>
+    <text x="832" y="258" class="wf-step">Saved model</text>
+    <text x="832" y="278" class="wf-note">Shape and material data</text>
 
     <!-- Cross-domain interfaces strip -->
     <rect x="12"  y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
-    <text x="155" y="334" class="wf-note">Contact Interface · impulse &amp; torque</text>
+    <text x="155" y="334" class="wf-note">Contact · forces and torque</text>
 
     <rect x="317" y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
-    <text x="460" y="334" class="wf-note">Spatial Field Query · temp / wind / flow</text>
+    <text x="460" y="334" class="wf-note">Surroundings · heat, wind and currents</text>
 
     <rect x="622" y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
-    <text x="765" y="334" class="wf-note">State Events · ignition / tear / fracture</text>
+    <text x="765" y="334" class="wf-note">Changes · burning, tearing and cracking</text>
   </svg>
   <figcaption>When the engine lacks a behavior such as tearing, the agent adds the missing physics, tests it and saves the code for use with other packaging.</figcaption>
 </figure>
 </div>
     <div class="t-zh" hidden>
 <figure class="arch-figure">
-  <svg class="wf-svg" viewBox="0 0 920 356" role="img" aria-label="Create Anything 架构：Agent 四阶段闭环与 L1-L5 五层解耦底座">
+  <svg class="wf-svg" viewBox="0 0 920 356" role="img" aria-label="Create Anything 如何模拟和验证材料的物理变化">
     <defs>
       <marker id="arr-zh" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
         <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </marker>
     </defs>
 
-    <text x="12" y="22" class="wf-kicker">AGENT 闭环流水线 · 为新物体补充物理模型</text>
+    <text x="12" y="22" class="wf-kicker">Create Anything 如何模拟新的材料变化</text>
 
     <rect x="12" y="38" width="196" height="74" rx="3" class="wf-box"/>
-    <text x="110" y="64" class="wf-step">01 · 检索复用优先</text>
-    <text x="110" y="84" class="wf-note">优先托管 Newton 等原生能力</text>
-    <text x="110" y="99" class="wf-note">与已有 SI 算子、技能库</text>
+    <text x="110" y="64" class="wf-step">01 · 检查现有模型</text>
+    <text x="110" y="84" class="wf-note">现有的仿真引擎能否</text>
+    <text x="110" y="99" class="wf-note">模拟这种变化？</text>
 
     <line x1="208" y1="75" x2="244" y2="75" class="wf-arrow" marker-end="url(#arr-zh)"/>
 
     <rect x="246" y="38" width="196" height="74" rx="3" class="wf-box"/>
-    <text x="344" y="64" class="wf-step">02 · L1/L2 底层打补丁</text>
-    <text x="344" y="84" class="wf-note">原生引擎无法支撑处</text>
-    <text x="344" y="99" class="wf-note">直接写 SI 算子与求解耦合</text>
+    <text x="344" y="64" class="wf-step">02 · 补充物理模型</text>
+    <text x="344" y="84" class="wf-note">例如，编写代码计算</text>
+    <text x="344" y="99" class="wf-note">裂口会怎样延伸</text>
 
     <line x1="442" y1="75" x2="478" y2="75" class="wf-arrow" marker-end="url(#arr-zh)"/>
 
     <rect x="480" y="38" width="196" height="74" rx="3" class="wf-box"/>
-    <text x="578" y="64" class="wf-step">03 · 验证物理与加载</text>
-    <text x="578" y="84" class="wf-note">物理探针验收先于视觉渲染</text>
-    <text x="578" y="99" class="wf-note">干净环境独立加载 OpenUSD</text>
+    <text x="578" y="64" class="wf-step">03 · 测试模型</text>
+    <text x="578" y="84" class="wf-note">检查物体的反应是否符合预期</text>
+    <text x="578" y="99" class="wf-note">再单独加载模型进行验证</text>
 
     <line x1="676" y1="75" x2="712" y2="75" class="wf-arrow" marker-end="url(#arr-zh)"/>
 
     <rect x="714" y="38" width="194" height="74" rx="3" class="wf-box wf-box-strong"/>
-    <text x="811" y="64" class="wf-step">04 · 保存可复用的代码</text>
-    <text x="811" y="84" class="wf-note">抽离通用算子、Solver 补丁</text>
-    <text x="811" y="99" class="wf-note">与失效边界回流公共技能库</text>
+    <text x="811" y="64" class="wf-step">04 · 保存模型与代码</text>
+    <text x="811" y="84" class="wf-note">保存通过验证的代码</text>
+    <text x="811" y="99" class="wf-note">并记录它的适用范围</text>
 
     <path d="M 578 112 L 578 134 L 344 134 L 344 114" class="wf-dash" marker-end="url(#arr-zh)"/>
-    <text x="461" y="129" class="wf-small">探针未通过 → 诊断日志驱动自动修补丁</text>
+    <text x="461" y="129" class="wf-small">测试失败时，修改代码并重新测试</text>
 
     <path d="M 811 112 L 811 154 L 110 154 L 110 114" class="wf-dash" marker-end="url(#arr-zh)"/>
-    <text x="461" y="168" class="wf-small">下一次建模时，优先复用已经验证的代码和技能</text>
+    <text x="461" y="168" class="wf-small">下次模拟类似的物体时，可以直接复用已验证的代码</text>
 
     <line x1="12" y1="194" x2="908" y2="194" class="wf-rule"/>
 
-    <text x="12" y="218" class="wf-kicker">纵向五层严格解耦（L1 → L5）× 横向三套统一协作接口</text>
+    <text x="12" y="218" class="wf-kicker">仿真如何描述一个物体</text>
 
     <rect x="12"  y="234" width="166" height="62" rx="3" class="wf-box"/>
-    <text x="95"  y="258" class="wf-step">L1 · 物理算子</text>
-    <text x="95"  y="278" class="wf-note">SI 接触 · 流变 · 传热</text>
+    <text x="95"  y="258" class="wf-step">物理现象</text>
+    <text x="95"  y="278" class="wf-note">接触、流动和传热</text>
 
     <line x1="178" y1="265" x2="196" y2="265" class="wf-arrow" marker-end="url(#arr-zh)"/>
 
     <rect x="198" y="234" width="166" height="62" rx="3" class="wf-box"/>
-    <text x="281" y="258" class="wf-step">L2 · 求解与耦合</text>
-    <text x="281" y="278" class="wf-note">单自由度单积分器</text>
+    <text x="281" y="258" class="wf-step">物体运动</text>
+    <text x="281" y="278" class="wf-note">逐步更新运动状态</text>
 
     <line x1="364" y1="265" x2="382" y2="265" class="wf-arrow" marker-end="url(#arr-zh)"/>
 
     <rect x="384" y="234" width="166" height="62" rx="3" class="wf-box"/>
-    <text x="467" y="258" class="wf-step">L3 · 几何与接触</text>
-    <text x="467" y="278" class="wf-note">碰撞包络与表面分离</text>
+    <text x="467" y="258" class="wf-step">物体形状</text>
+    <text x="467" y="278" class="wf-note">确定哪些表面会接触</text>
 
     <line x1="550" y1="265" x2="568" y2="265" class="wf-arrow" marker-end="url(#arr-zh)"/>
 
     <rect x="570" y="234" width="166" height="62" rx="3" class="wf-box"/>
-    <text x="653" y="258" class="wf-step">L4 · 材质与呈现</text>
-    <text x="653" y="278" class="wf-note">单向读快照 RTX 渲染</text>
+    <text x="653" y="258" class="wf-step">画面呈现</text>
+    <text x="653" y="278" class="wf-note">绘制物体的外观</text>
 
     <line x1="736" y1="265" x2="754" y2="265" class="wf-arrow" marker-end="url(#arr-zh)"/>
 
     <rect x="756" y="234" width="152" height="62" rx="3" class="wf-box wf-box-strong"/>
-    <text x="832" y="258" class="wf-step">L5 · 标准资产包</text>
-    <text x="832" y="278" class="wf-note">OpenUSD + SI 物性卡</text>
+    <text x="832" y="258" class="wf-step">保存模型</text>
+    <text x="832" y="278" class="wf-note">存储形状和材料参数</text>
 
     <rect x="12"  y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
-    <text x="155" y="334" class="wf-note">接触接口 · 距离 / 双向冲量与力矩</text>
+    <text x="155" y="334" class="wf-note">物体接触时的受力与扭转</text>
 
     <rect x="317" y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
-    <text x="460" y="334" class="wf-note">空间场接口 · 温度 / 风速 / 流场查询</text>
+    <text x="460" y="334" class="wf-note">周围环境的温度、风速和水流</text>
 
     <rect x="622" y="314" width="286" height="32" rx="3" class="wf-box-muted"/>
-    <text x="765" y="334" class="wf-note">事件接口 · 点火 / 起裂 / 断裂 / 相变</text>
+    <text x="765" y="334" class="wf-note">物体何时起火、撕裂或破碎</text>
   </svg>
   <figcaption>如果引擎还不能模拟包装袋撕裂，Agent 就会补上计算裂口如何延伸的代码。通过测试后，这段代码可以用在其他包装上。</figcaption>
 </figure>
@@ -389,12 +389,12 @@ figcaption {
   </div>
   <figure class="demo-item" data-mod="ca" id="CA02">
     <div class="demo-head">
-      <h3><span class="code">CA02</span>
+      <h3>
         <span class="t-en">How heat and water change materials</span>
         <span class="t-zh" hidden>受热、遇水，材料会怎么变？</span>
       </h3>
       <span class="meta">
-        <span class="t-en">Multiphysics · 12.0s · 1.09 MB</span>
+        <span class="t-en">Material simulation · 12.0s · 1.09 MB</span>
         <span class="t-zh" hidden>物理仿真 · 12.0s · 1.09 MB</span>
         · <a href="demos/CA02_multiphysics_coupling_grid.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
@@ -409,12 +409,12 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="ca" id="CA03">
     <div class="demo-head">
-      <h3><span class="code">CA03</span>
+      <h3>
         <span class="t-en">Folding clothes and tearing open a snack bag</span>
         <span class="t-zh" hidden>折好一件衣服，撕开一袋薯片</span>
       </h3>
       <span class="meta">
-        <span class="t-en">Multiphysics · 13.4s · 1.79 MB</span>
+        <span class="t-en">Material simulation · 13.4s · 1.79 MB</span>
         <span class="t-zh" hidden>物理仿真 · 13.4s · 1.79 MB</span>
         · <a href="demos/CA03_fabrics_and_packaging_grid.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
@@ -429,12 +429,12 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="ca" id="CA04">
     <div class="demo-head">
-      <h3><span class="code">CA04</span>
+      <h3>
         <span class="t-en">What springs back after release?</span>
         <span class="t-zh" hidden>松手后，哪些物体会恢复原状？</span>
       </h3>
       <span class="meta">
-        <span class="t-en">Multiphysics · 12.0s · 1.59 MB</span>
+        <span class="t-en">Material simulation · 12.0s · 1.59 MB</span>
         <span class="t-zh" hidden>物理仿真 · 12.0s · 1.59 MB</span>
         · <a href="demos/CA04_cables_and_soft_bodies_grid.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
@@ -449,12 +449,12 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="ca" id="CA05">
     <div class="demo-head">
-      <h3><span class="code">CA05</span>
+      <h3>
         <span class="t-en">Ketchup spreads while toothpaste holds its shape</span>
         <span class="t-zh" hidden>停止挤压后，番茄酱摊开，牙膏保持原形</span>
       </h3>
       <span class="meta">
-        <span class="t-en">Multiphysics · 12.0s · 1.72 MB</span>
+        <span class="t-en">Material simulation · 12.0s · 1.72 MB</span>
         <span class="t-zh" hidden>物理仿真 · 12.0s · 1.72 MB</span>
         · <a href="demos/CA05_liquids_and_particles_grid.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
@@ -469,12 +469,12 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="ca" id="CA06">
     <div class="demo-head">
-      <h3><span class="code">CA06</span>
+      <h3>
         <span class="t-en">Four tests of fit, motion and impact</span>
         <span class="t-zh" hidden>插头、螺纹、磁铁与玻璃的四组实验</span>
       </h3>
       <span class="meta">
-        <span class="t-en">Multiphysics · 12.0s · 1.5 MB</span>
+        <span class="t-en">Material simulation · 12.0s · 1.5 MB</span>
         <span class="t-zh" hidden>物理仿真 · 12.0s · 1.5 MB</span>
         · <a href="demos/CA06_precision_magnetics_fracture_grid.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
@@ -489,18 +489,18 @@ figcaption {
   </figure>
 </section>
 <section class="group">
-  <h2><span class="t-en">Real-to-Sim</span><span class="t-zh" hidden>虚实对齐</span></h2>
+  <h2><span class="t-en">Calibrating robot motion and cable bending in simulation</span><span class="t-zh" hidden>用实测数据校准仿真中的机械臂动作和线缆弯曲程度</span></h2>
 
   
   <figure class="demo-item" data-mod="r2s" id="D01">
     <div class="demo-head">
-      <h3><span class="code">D01</span>
+      <h3>
         <span class="t-en">Bolt sorting on the real robot and in simulation</span>
         <span class="t-zh" hidden>同一轮螺栓分拣，真机和仿真同步回放</span>
       </h3>
       <span class="meta">
-        <span class="t-en">Real-to-Sim · 30.1s · 3.41 MB</span>
-        <span class="t-zh" hidden>虚实对照 · 30.1s · 3.41 MB</span>
+        <span class="t-en">Robot vs. simulation · 30.1s · 3.41 MB</span>
+        <span class="t-zh" hidden>真机与仿真对照 · 30.1s · 3.41 MB</span>
         · <a href="demos/D01_real_to_sim_twin.mp4" target="_blank" rel="noopener">MP4</a>
       </span>
     </div>
@@ -514,7 +514,7 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="r2s" id="D02">
     <div class="demo-head">
-      <h3><span class="code">D02</span>
+      <h3>
         <span class="t-en">How wire, rope and springs bend and recoil</span>
         <span class="t-zh" hidden>铜线、绳索和弹簧线，弯过之后有什么不同？</span>
       </h3>
@@ -534,12 +534,12 @@ figcaption {
   </figure>
 </section>
 <section class="group">
-  <h2><span class="t-en">Charts &amp; Metrics</span><span class="t-zh" hidden>核心数据图</span></h2>
+  <h2><span class="t-en">Bolt handover success rates before and after calibration</span><span class="t-zh" hidden>螺栓交接成功率在校准前后的变化</span></h2>
 
   
   <figure class="demo-item" data-mod="chart" id="C01">
     <div class="demo-head">
-      <h3><span class="code">C01</span>
+      <h3>
         <span class="t-en">Bolt handovers on hardware improved from 0% to 88.5%</span>
         <span class="t-zh" hidden>螺栓交接的 Sim2Real 成功率从 0% 提升到 88.5%</span>
       </h3>
@@ -559,12 +559,12 @@ figcaption {
   </figure>
 </section>
 <section class="group">
-  <h2><span class="t-en">Skill Learning &amp; Recovery</span><span class="t-zh" hidden>学习动作与应对干扰</span></h2>
+  <h2><span class="t-en">Training robots to grasp, recover from interruptions and put things away</span><span class="t-zh" hidden>仿真训练：抓取物体、应对干扰、整理桌面</span></h2>
 
   
   <figure class="demo-item" data-mod="sim" id="D03">
     <div class="demo-head">
-      <h3><span class="code">D03</span>
+      <h3>
         <span class="t-en">Learning to pick from different positions in 20 minutes</span>
         <span class="t-zh" hidden>20 分钟训练，仿真抓取成功率从 0% 提升到 97%</span>
       </h3>
@@ -584,7 +584,7 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="sim" id="D04">
     <div class="demo-head">
-      <h3><span class="code">D04</span>
+      <h3>
         <span class="t-en">Recovering when the arm or the chess piece moves</span>
         <span class="t-zh" hidden>手臂被拉偏、棋子被推走后，机器人怎么接着做？</span>
       </h3>
@@ -604,7 +604,7 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="sim" id="D17">
     <div class="demo-head">
-      <h3><span class="code">D17</span>
+      <h3>
         <span class="t-en">Eight household tasks, from sorting tools to putting dishes away</span>
         <span class="t-zh" hidden>从整理工具到收好碗，机器人怎样完成多步操作？</span>
       </h3>
@@ -624,12 +624,12 @@ figcaption {
   </figure>
 </section>
 <section class="group">
-  <h2><span class="t-en">Dexterous Skills</span><span class="t-zh" hidden>灵巧技能</span></h2>
+  <h2><span class="t-en">How robotic hands use tools, replace batteries and open bottles</span><span class="t-zh" hidden>机械手怎样使用工具、换电池和拧开瓶盖</span></h2>
 
   
   <figure class="demo-item" data-mod="sim" id="D05">
     <div class="demo-head">
-      <h3><span class="code">D05</span>
+      <h3>
         <span class="t-en">How robotic fingers stack cups, pipette and screw in a bulb</span>
         <span class="t-zh" hidden>叠杯、移液、拧灯泡，手指如何配合？</span>
       </h3>
@@ -649,7 +649,7 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="sim" id="D06">
     <div class="demo-head">
-      <h3><span class="code">D06</span>
+      <h3>
         <span class="t-en">Using chopsticks and calipers with robotic hands</span>
         <span class="t-zh" hidden>同一双手怎样用筷子和卡尺？</span>
       </h3>
@@ -669,7 +669,7 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="sim" id="D07">
     <div class="demo-head">
-      <h3><span class="code">D07</span>
+      <h3>
         <span class="t-en">Can the robot handle unfamiliar batteries and bottle caps?</span>
         <span class="t-zh" hidden>换了电池和瓶盖，机器人还会操作吗？</span>
       </h3>
@@ -689,12 +689,12 @@ figcaption {
   </figure>
 </section>
 <section class="group">
-  <h2><span class="t-en">Real Hardware</span><span class="t-zh" hidden>真机实拍</span></h2>
+  <h2><span class="t-en">Real robots handing off bolts, plugging in cables and emptying bins</span><span class="t-zh" hidden>真机演示：交接螺栓、插拔插头、清空料箱</span></h2>
 
   
   <figure class="demo-item" data-mod="real" id="D08">
     <div class="demo-head">
-      <h3><span class="code">D08</span>
+      <h3>
         <span class="t-en">One arm holds steady while the other lines up from above</span>
         <span class="t-zh" hidden>一只机械臂保持位置，另一只反复靠近对准</span>
       </h3>
@@ -714,7 +714,7 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="real" id="D09">
     <div class="demo-head">
-      <h3><span class="code">D09</span>
+      <h3>
         <span class="t-en">Three consecutive midair bolt handovers</span>
         <span class="t-zh" hidden>两只机械臂在空中交接螺栓，连续完成三轮</span>
       </h3>
@@ -734,7 +734,7 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="real" id="D10">
     <div class="demo-head">
-      <h3><span class="code">D10</span>
+      <h3>
         <span class="t-en">Plugging into a socket and capping a marker</span>
         <span class="t-zh" hidden>把插头插进插座，给白板笔盖上笔帽</span>
       </h3>
@@ -754,7 +754,7 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="real" id="D11">
     <div class="demo-head">
-      <h3><span class="code">D11</span>
+      <h3>
         <span class="t-en">14 consecutive rounds of bolt sorting</span>
         <span class="t-zh" hidden>真机连续分拣 14 轮螺栓</span>
       </h3>
@@ -774,7 +774,7 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="real" id="D12">
     <div class="demo-head">
-      <h3><span class="code">D12</span>
+      <h3>
         <span class="t-en">Emptying a bin through the robot’s wrist camera</span>
         <span class="t-zh" hidden>从满箱到空箱，夹爪每次看见什么？</span>
       </h3>
@@ -794,12 +794,12 @@ figcaption {
   </figure>
 </section>
 <section class="group">
-  <h2><span class="t-en">Industrial Tasks</span><span class="t-zh" hidden>工业任务</span></h2>
+  <h2><span class="t-en">Simulating how robots pick up parts, toss them into bins and tighten nuts</span><span class="t-zh" hidden>工业仿真：抓取物料、抛投分拣、拧螺母</span></h2>
 
   
   <figure class="demo-item" data-mod="sim" id="D13">
     <div class="demo-head">
-      <h3><span class="code">D13</span>
+      <h3>
         <span class="t-en">Picking up loose cables, thin bags and foam wrap</span>
         <span class="t-zh" hidden>线束会垂下来，薄膜会起皱，夹爪该抓哪里？</span>
       </h3>
@@ -819,7 +819,7 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="sim" id="D14">
     <div class="demo-head">
-      <h3><span class="code">D14</span>
+      <h3>
         <span class="t-en">Clearing a bin one part at a time across ten part types</span>
         <span class="t-zh" hidden>从一堆零件里逐件抓取，直到清空料箱</span>
       </h3>
@@ -839,7 +839,7 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="sim" id="D15">
     <div class="demo-head">
-      <h3><span class="code">D15</span>
+      <h3>
         <span class="t-en">Nine throws from a moving tray into the correct bins</span>
         <span class="t-zh" hidden>料盘在移动，机器人连续把 9 件物料抛进对应的箱子</span>
       </h3>
@@ -859,7 +859,7 @@ figcaption {
   </figure>
   <figure class="demo-item" data-mod="sim" id="D16">
     <div class="demo-head">
-      <h3><span class="code">D16</span>
+      <h3>
         <span class="t-en">Starting a nut on a bolt and turning it down the thread</span>
         <span class="t-zh" hidden>把螺母对准螺栓，一圈圈拧下去</span>
       </h3>
