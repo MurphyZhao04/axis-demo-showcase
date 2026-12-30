@@ -143,9 +143,6 @@ figcaption {
   .filters { display: none; }
   .intro { margin: 32px 0 28px; }
 }
-.jump { display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:20px; font-size:15px; }
-.jump a { color:var(--ink); text-underline-offset:4px; }
-.demo-item { scroll-margin-top:var(--header-offset,110px); }
 </style>
 </head>
 <body>
@@ -154,8 +151,7 @@ figcaption {
   <div class="brand"><span class="brand-dot" aria-hidden="true"></span>AXIS Robotics</div>
   <div class="nav-right">
     <div class="filters" role="tablist">
-      <button type="button" class="active" data-filter="selected"><span class="t-en">Highlights (4)</span><span class="t-zh" hidden>精选 (4)</span></button>
-      <button type="button" data-filter="all"><span class="t-en">All (25)</span><span class="t-zh" hidden>全部 (25)</span></button>
+      <button type="button" class="active" data-filter="all"><span class="t-en">All (25)</span><span class="t-zh" hidden>全部 (25)</span></button>
       <button type="button" data-filter="ca"><span class="t-en">Materials (6)</span><span class="t-zh" hidden>材料仿真 (6)</span></button>
       <button type="button" data-filter="r2s"><span class="t-en">Calibration (2)</span><span class="t-zh" hidden>仿真校准 (2)</span></button>
       <button type="button" data-filter="real"><span class="t-en">Real robots (5)</span><span class="t-zh" hidden>真机实拍 (5)</span></button>
@@ -169,18 +165,7 @@ figcaption {
   </div>
 </header>
 
-<section class="intro" id="highlights">
-  <h1><span class="t-en">From simulation to real robots</span><span class="t-zh" hidden>从仿真到真机验证</span></h1>
-  <p><span class="t-en">A bolt handover worked in 95% of simulated trials but failed every time on hardware. See how the results changed, then explore repeated sorting and tests on unfamiliar objects.</span><span class="t-zh" hidden>螺栓交接在仿真中成功率达到 95%，真机却一次也没成功。先看校准后的交接与测试结果，再看连续分拣和未见物体测试。</span></p>
-  <nav class="jump">
-    <a href="#D09"><span class="t-en">01 Handover</span><span class="t-zh" hidden>01 真机交接</span></a>
-    <a href="#C01"><span class="t-en">02 Results</span><span class="t-zh" hidden>02 实验结果</span></a>
-    <a href="#D11"><span class="t-en">03 Sorting</span><span class="t-zh" hidden>03 连续分拣</span></a>
-    <a href="#D07"><span class="t-en">04 Unseen objects</span><span class="t-zh" hidden>04 未见物体</span></a>
-  </nav>
-</section>
-
-<section class="intro" id="overview">
+<section class="intro">
   <h1>
     <span class="t-en">Demo Gallery</span>
     <span class="t-zh" hidden>机器人演示合集</span>
@@ -192,7 +177,6 @@ figcaption {
 </section>
 
 <main>
-<section class="group" id="selected"></section>
 
 <section class="group">
   <h2><span class="t-en">Simulating how materials bend, tear, flow and break</span><span class="t-zh" hidden>模拟材料的弯曲、撕裂、流动与破碎</span></h2>
@@ -938,37 +922,13 @@ figcaption {
     themeBtn.textContent = (next === 'dark') ? 'Light' : 'Dark';
   });
 
-  const picks = document.getElementById('selected');
-  const slots = [...document.querySelectorAll('.jump a')].map(link => {
-    const item = document.querySelector(link.hash);
-    const slot = document.createComment(item.id);
-    item.before(slot);
-    return {item, slot};
-  });
-  const header = document.querySelector('.masthead');
-  function offset() {
-    document.documentElement.style.setProperty('--header-offset', header.offsetHeight + 14 + 'px');
-  }
-  offset();
-  if ('ResizeObserver' in window) new ResizeObserver(offset).observe(header);
-
   document.querySelectorAll('.filters button').forEach(btn => {
-    btn.addEventListener('click', event => {
+    btn.addEventListener('click', () => {
       document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const f = btn.dataset.filter;
-      const featured = f === 'selected';
-      if (event.isTrusted && (location.hash || f === 'all')) {
-        history.replaceState(null, '', location.pathname + location.search + (f === 'all' ? '#all' : ''));
-      }
-      document.getElementById('overview').hidden = featured;
-      document.getElementById('highlights').hidden = !featured;
-      for (const {item, slot} of slots) {
-        if (featured && item.parentNode !== picks) picks.append(item);
-        else if (!featured && item.parentNode === picks) slot.after(item);
-      }
       document.querySelectorAll('.demo-item, .arch-wrap').forEach(item => {
-        item.classList.toggle('hidden-item', featured ? item.parentNode !== picks : f !== 'all' && item.dataset.mod !== f);
+        item.classList.toggle('hidden-item', f !== 'all' && item.dataset.mod !== f);
       });
       document.querySelectorAll('.group').forEach(sec => {
         const vis = sec.querySelectorAll('.demo-item:not(.hidden-item)').length;
@@ -976,16 +936,6 @@ figcaption {
       });
     });
   });
-
-  function openView() {
-    const id = location.hash.slice(1);
-    const target = document.getElementById(id);
-    const all = id === 'all' || (target && target.matches('.demo-item') && !slots.some(s => s.item === target));
-    document.querySelector(all ? '[data-filter="all"]' : '[data-filter="selected"]').click();
-    if (target && target.matches('.demo-item')) target.scrollIntoView();
-  }
-  openView();
-  window.addEventListener('hashchange', openView);
 
   // Poke & Wiggle style: muted auto-play when in viewport, pause off-screen
   if ('IntersectionObserver' in window) {
