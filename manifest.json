@@ -154,6 +154,20 @@
     "caption_en": "After a 20 cm pull, the arm returns to the drawer handle. When the chess piece moves during pickup, the gripper follows it to its new position and places it in the drawer."
   },
   {
+    "code": "D18",
+    "file": "demos/D18_steerable_grasp_tracking.mp4",
+    "poster": "posters/D18_steerable_grasp_tracking.jpg",
+    "group": "Training robots to grasp, recover from interruptions and put things away",
+    "group_zh": "仿真训练：抓取物体、应对干扰、整理桌面",
+    "modality": "Simulation",
+    "title": "Picking a target object and steering it to an updated goal pose",
+    "title_zh": "抓起指定物体，并在执行中途跟着更新后的目标位置走",
+    "duration_s": 20.5,
+    "size_mb": 0.78,
+    "caption_en": "A single Franka arm grasps the selected object on the table and tracks a live cyan target pose as it updates mid-execution, placing the object cleanly into the basket.",
+    "caption_zh": "Franka 单臂抓起桌上选定的物体，执行中途青色目标位姿实时更新，机械臂不中断动作、直接跟踪新目标并稳稳放进篮中。"
+  },
+  {
     "code": "D17",
     "file": "demos/D17_photorealistic_multi_embodiment_tasks.mp4",
     "poster": "posters/D17_photorealistic_multi_embodiment_tasks.jpg",

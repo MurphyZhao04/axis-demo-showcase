@@ -151,11 +151,11 @@ figcaption {
   <div class="brand"><span class="brand-dot" aria-hidden="true"></span>AXIS Robotics</div>
   <div class="nav-right">
     <div class="filters" role="tablist">
-      <button type="button" class="active" data-filter="all"><span class="t-en">All (24)</span><span class="t-zh" hidden>全部 (24)</span></button>
+      <button type="button" class="active" data-filter="all"><span class="t-en">All (25)</span><span class="t-zh" hidden>全部 (25)</span></button>
       <button type="button" data-filter="ca"><span class="t-en">Materials (6)</span><span class="t-zh" hidden>材料仿真 (6)</span></button>
       <button type="button" data-filter="r2s"><span class="t-en">Calibration (2)</span><span class="t-zh" hidden>仿真校准 (2)</span></button>
       <button type="button" data-filter="real"><span class="t-en">Real robots (5)</span><span class="t-zh" hidden>真机实拍 (5)</span></button>
-      <button type="button" data-filter="sim"><span class="t-en">Simulated tasks (10)</span><span class="t-zh" hidden>仿真任务 (10)</span></button>
+      <button type="button" data-filter="sim"><span class="t-en">Simulated tasks (11)</span><span class="t-zh" hidden>仿真任务 (11)</span></button>
       <button type="button" data-filter="chart"><span class="t-en">Success rates (1)</span><span class="t-zh" hidden>成功率 (1)</span></button>
     </div>
     <div class="ctrl-group">
@@ -600,6 +600,26 @@ figcaption {
     <figcaption>
       <span class="t-en">After a 20 cm pull, the arm returns to the drawer handle. When the chess piece moves during pickup, the gripper follows it to its new position and places it in the drawer.</span>
       <span class="t-zh" hidden>机械臂被拉偏 20 厘米后，重新靠近抽屉把手。接着，棋子在抓取途中被推走，夹爪转向它的新位置，再把它放进抽屉。</span>
+    </figcaption>
+  </figure>
+  <figure class="demo-item" data-mod="sim" id="D18">
+    <div class="demo-head">
+      <h3><span class="code">D18</span>
+        <span class="t-en">Picking a target object and steering it to an updated goal pose</span>
+        <span class="t-zh" hidden>抓起指定物体，并在执行中途跟着更新后的目标位置走</span>
+      </h3>
+      <span class="meta">
+        <span class="t-en">Simulation · 20.5s · 0.78 MB</span>
+        <span class="t-zh" hidden>仿真 · 20.5s · 0.78 MB</span>
+        · <a href="demos/D18_steerable_grasp_tracking.mp4" target="_blank" rel="noopener">MP4</a>
+      </span>
+    </div>
+    <video controls muted loop playsinline preload="metadata" data-play-in-view poster="posters/D18_steerable_grasp_tracking.jpg">
+      <source src="demos/D18_steerable_grasp_tracking.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <span class="t-en">A single Franka arm grasps the selected object on the table and tracks a live cyan target pose as it updates mid-execution, placing the object cleanly into the basket.</span>
+      <span class="t-zh" hidden>Franka 单臂抓起桌上选定的物体，执行中途青色目标位姿实时更新，机械臂不中断动作、直接跟踪新目标并稳稳放进篮中。</span>
     </figcaption>
   </figure>
   <figure class="demo-item" data-mod="sim" id="D17">
