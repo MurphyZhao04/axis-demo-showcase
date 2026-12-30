@@ -316,10 +316,10 @@
     "modality": "Simulation",
     "title": "Nine throws from a moving tray into the correct bins",
     "title_zh": "料盘在移动，机器人连续把 9 件物料抛进对应的箱子",
-    "duration_s": 15.6,
-    "size_mb": 1.42,
-    "caption_zh": "每隔两三秒，料盘和三个目标箱就会换位置，物料重量也在基准值的 0.71 到 1.30 倍之间变化。原速回放中，右下角逐次记录落点是否正确，最后是 9/9。",
-    "caption_en": "The tray and three bins shift every two to three seconds. Object mass varies from 0.71 to 1.30 times the reference mass. Watch the bottom-right counter during this real-time simulation replay. All nine throws land in the correct bins."
+    "duration_s": 11.9,
+    "size_mb": 1.46,
+    "caption_zh": "机械臂按品类依次抓取并高速抛投，将料盘中的 9 件不同零件全部准确抛入黄、绿、蓝三个对应目标箱。",
+    "caption_en": "Nine parts are picked and tossed in sequence into the yellow, green, and blue target bins by category. All nine throws land in the correct bins in this clean real-time replay."
   },
   {
     "code": "D16",
